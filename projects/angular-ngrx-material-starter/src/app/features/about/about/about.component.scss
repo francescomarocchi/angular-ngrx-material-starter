@@ -54,6 +54,33 @@ h2 {
     }
   }
 
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: url('../../../../assets/angular-logo.svg');
+    background-repeat: no-repeat;
+    background-position: center 10px;
+    background-size: clamp(260px, 52vw, 520px) auto;
+    opacity: 0.24;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 45%,
+      transparent 85%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 45%,
+      transparent 85%
+    );
+    content: '';
+    z-index: 0;
+  }
+
   .gradient {
     &::before {
       position: absolute;
