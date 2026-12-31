@@ -12,6 +12,7 @@
         <anms-big-input-action
           color="accent"
           icon="add"
+          [ariaLabel]="'anms.examples.todos.tooltip.add' | translate"
           matTooltipPosition="before"
           [disabled]="isAddTodoDisabled"
           [matTooltip]="'anms.examples.todos.tooltip.add' | translate"
@@ -20,6 +21,7 @@
         <anms-big-input-action
           color="warn"
           icon="delete"
+          [ariaLabel]="'anms.examples.todos.tooltip.remove' | translate"
           matTooltipPosition="after"
           [disabled]="(removeDoneDisabled$ | async) || false"
           [matTooltip]="'anms.examples.todos.tooltip.remove' | translate"
@@ -35,6 +37,7 @@
           <span>{{ 'anms.examples.todos.list' | translate }}</span>
           <button
             class="todos-filter"
+            [attr.aria-label]="'anms.examples.todos.filter.title' | translate"
             mat-icon-button
             [matMenuTriggerFor]="todosFilter"
           >
@@ -97,6 +100,7 @@
           >
             <mat-checkbox
               class="todo-done"
+              [aria-label]="todo.name"
               [checked]="todo.done"
               (change)="onToggleTodo(todo)"
             />

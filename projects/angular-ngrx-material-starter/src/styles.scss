@@ -50,6 +50,66 @@
 
 .black-theme {
   @include custom-components-theme($anms-black-theme);
+
+  // Dark theme: use dark surfaces for large areas and keep the blue accent
+  // for interactive elements, instead of painting the hero with the light
+  // `primary` container color.
+  anms-about {
+    .background {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container);
+
+      .gradient::before {
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          var(--mat-sys-surface) 100%
+        );
+      }
+    }
+
+    .actions a {
+      color: var(--mat-sys-on-primary);
+      background-color: var(--mat-sys-primary);
+
+      &:hover {
+        color: var(--mat-sys-on-primary-container);
+        background-color: var(--mat-sys-primary-container);
+      }
+    }
+  }
+
+  mat-sidenav-container {
+    mat-toolbar {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container-high);
+
+      button.active {
+        color: var(--mat-sys-on-primary);
+        background-color: var(--mat-sys-primary);
+      }
+
+      .link {
+        color: var(--mat-sys-primary);
+      }
+    }
+
+    .footer {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container-high);
+
+      .links,
+      .signature {
+        a {
+          color: var(--mat-sys-primary);
+
+          &:hover {
+            color: var(--mat-sys-on-primary-container);
+          }
+        }
+      }
+    }
+  }
 }
 
 .nature-theme {

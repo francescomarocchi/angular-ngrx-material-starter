@@ -2,6 +2,7 @@
   mat-raised-button
   [color]="color()"
   [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel() || null"
   (click)="onClick()"
 >
   @if (icon()) {

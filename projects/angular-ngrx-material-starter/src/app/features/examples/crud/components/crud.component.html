@@ -23,6 +23,7 @@
           mat-fab
           color="primary"
           class="add"
+          [attr.aria-label]="'anms.examples.crud.add' | translate"
           [animate.enter]="stagger"
           style="--index: 1"
           (click)="addNew()"
@@ -41,6 +42,9 @@
                 <button
                   mat-icon-button
                   color="accent"
+                  [attr.aria-label]="
+                    'anms.examples.crud.tooltip.edit' | translate
+                  "
                   (click)="edit(selectedBook)"
                 >
                   <mat-icon
@@ -53,6 +57,9 @@
               <button
                 mat-icon-button
                 color="warn"
+                [attr.aria-label]="
+                  'anms.examples.crud.tooltip.delete' | translate
+                "
                 (click)="delete(selectedBook)"
               >
                 <mat-icon
@@ -63,6 +70,9 @@
               </button>
               <button
                 mat-icon-button
+                [attr.aria-label]="
+                  'anms.examples.crud.tooltip.deselect' | translate
+                "
                 (click)="deselect()"
               >
                 <mat-icon

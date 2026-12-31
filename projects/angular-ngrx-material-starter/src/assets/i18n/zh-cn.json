@@ -161,5 +161,8 @@
   "anms.examples.todos.undo": "撤销",
   "anms.features.vitest": "Vitest is a fast, Vite-powered unit testing framework.",
   "anms.features.playwright": "Playwright runs reliable end-to-end tests across browsers.",
-  "anms.features.prettier": "Prettier keeps the codebase consistently formatted."
+  "anms.features.prettier": "Prettier keeps the codebase consistently formatted.",
+  "anms.menu.menu": "菜单",
+  "anms.menu.account": "账户菜单",
+  "anms.examples.todos.filter.title": "筛选待办事项"
 }

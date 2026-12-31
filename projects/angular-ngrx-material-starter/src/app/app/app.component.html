@@ -39,6 +39,7 @@
           <button
             (click)="sidenav.open()"
             class="d-md-none"
+            [attr.aria-label]="'anms.menu.menu' | translate"
             mat-icon-button
           >
             <mat-icon>menu</mat-icon>
@@ -98,6 +99,7 @@
           @if (isAuthenticated) {
             <button
               class="link"
+              [attr.aria-label]="'anms.menu.account' | translate"
               mat-icon-button
               [matMenuTriggerFor]="toolbarUserMenu"
             >
@@ -118,6 +120,7 @@
 
           <button
             class="link d-none d-sm-inline"
+            [attr.aria-label]="'anms.menu.settings' | translate"
             mat-icon-button
             routerLink="settings"
           >

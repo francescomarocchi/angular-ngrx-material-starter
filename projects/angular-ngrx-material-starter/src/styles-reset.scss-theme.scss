@@ -5,7 +5,7 @@
     color: mat.get-theme-color($theme, primary);
 
     &:hover {
-      color: mat.get-theme-color($theme, primary-container);
+      color: mat.get-theme-color($theme, on-primary-container);
     }
   }
 
@@ -19,7 +19,7 @@
       color: mat.get-theme-color($theme, primary);
 
       &:hover {
-        color: mat.get-theme-color($theme, primary-container);
+        color: mat.get-theme-color($theme, on-primary-container);
       }
     }
   }

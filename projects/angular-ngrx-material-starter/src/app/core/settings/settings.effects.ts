@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Service, inject } from '@angular/core';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { select, Store } from '@ngrx/store';
@@ -25,7 +26,7 @@ import {
   selectPageAnimations,
   selectSettingsLanguage
 } from './settings.selectors';
-import { State } from './settings.model';
+import { RTL_LANGUAGES, State } from './settings.model';
 
 export const SETTINGS_KEY = 'SETTINGS';
 
@@ -39,6 +40,7 @@ export class SettingsEffects {
   private readonly localStorageService = inject(LocalStorageService);
   private readonly animationsService = inject(AnimationsService);
   private readonly translateService = inject(TranslateService);
+  private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
   private hour = -1;
@@ -126,7 +128,15 @@ export class SettingsEffects {
       this.store.pipe(
         select(selectSettingsLanguage),
         distinctUntilChanged(),
-        tap((language) => this.translateService.use(language))
+        tap((language) => {
+          this.translateService.use(language);
+          this.document.documentElement.lang = language;
+          this.document.documentElement.dir = (
+            RTL_LANGUAGES as readonly string[]
+          ).includes(language)
+            ? 'rtl'
+            : 'ltr';
+        })
       ),
     { dispatch: false }
   );

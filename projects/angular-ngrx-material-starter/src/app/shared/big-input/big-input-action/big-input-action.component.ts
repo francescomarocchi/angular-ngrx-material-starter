@@ -19,6 +19,7 @@ export class BigInputActionComponent {
   readonly disabled = input(false);
   readonly icon = input('');
   readonly label = input('');
+  readonly ariaLabel = input('');
   readonly color = input<ThemePalette>();
 
   readonly action = output<void>();
