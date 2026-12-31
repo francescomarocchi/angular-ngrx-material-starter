@@ -10,7 +10,7 @@
   }
 
   code {
-    color: mat.get-theme-color($theme, secondary);
+    color: mat.get-theme-color($theme, on-secondary-container);
     background-color: mat.get-theme-color($theme, secondary-container);
   }
 

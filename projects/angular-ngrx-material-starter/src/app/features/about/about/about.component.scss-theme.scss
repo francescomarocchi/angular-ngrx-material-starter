@@ -19,7 +19,7 @@
 
     .actions {
       a {
-        color: mat.get-theme-color($theme, primary);
+        color: mat.get-theme-color($theme, on-primary-container);
         background-color: mat.get-theme-color($theme, primary-container);
 
         &:hover {

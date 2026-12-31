@@ -3,7 +3,7 @@
 @mixin anms-notifications-component-theme($theme) {
   .mat-mdc-raised-button.error,
   .error-notification-overlay .mat-mdc-snackbar-surface {
-    color: mat.get-theme-color($theme, error);
+    color: mat.get-theme-color($theme, on-error-container);
     background-color: mat.get-theme-color($theme, error-container);
   }
 
@@ -21,7 +21,7 @@
 
   .mat-mdc-raised-button.warning,
   .warning-notification-overlay .mat-mdc-snackbar-surface {
-    color: mat.get-theme-color($theme, tertiary);
+    color: mat.get-theme-color($theme, on-tertiary-container);
     background-color: mat.get-theme-color($theme, tertiary-container);
   }
 
