@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import { expect } from 'vitest';
 import { Store } from '@ngrx/store';
 import { Actions, getEffectsMetadata } from '@ngrx/effects';
@@ -19,17 +20,17 @@ const scheduler = new TestScheduler((actual, expected) =>
 );
 
 describe('TodosEffects', () => {
-  let localStorage: vi.Mocked<LocalStorageService>;
-  let store: vi.Mocked<Store<State>>;
+  let localStorage: Mocked<LocalStorageService>;
+  let store: Mocked<Store<State>>;
   let effect: TodosEffects;
 
   beforeEach(() => {
     localStorage = {
       setItem: vi.fn()
-    } as unknown as vi.Mocked<LocalStorageService>;
+    } as unknown as Mocked<LocalStorageService>;
     store = {
       pipe: vi.fn()
-    } as unknown as vi.Mocked<Store<State>>;
+    } as unknown as Mocked<Store<State>>;
 
     TestBed.configureTestingModule({
       providers: [

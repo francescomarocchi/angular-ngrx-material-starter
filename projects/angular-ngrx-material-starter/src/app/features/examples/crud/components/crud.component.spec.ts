@@ -1,11 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { provideZonelessChangeDetection } from '@angular/core';
-import { selectAllBooks, selectSelectedBook } from '../books.selectors';
+import { selectAllBooks, selectBooksEntities } from '../books.selectors';
 import { CrudComponent } from './crud.component';
 
 describe('CrudComponent', () => {
@@ -15,8 +14,9 @@ describe('CrudComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, RouterTestingModule, CrudComponent],
+      imports: [CrudComponent],
       providers: [
+        provideRouter([]),
         provideMockStore(),
         provideZonelessChangeDetection(),
         provideTranslateService()
@@ -24,7 +24,7 @@ describe('CrudComponent', () => {
     }).compileComponents();
     store = TestBed.inject(MockStore);
     store.overrideSelector(selectAllBooks, []);
-    store.overrideSelector(selectSelectedBook, undefined);
+    store.overrideSelector(selectBooksEntities, {});
     fixture = TestBed.createComponent(CrudComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

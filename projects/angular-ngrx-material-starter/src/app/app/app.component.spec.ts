@@ -1,6 +1,5 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -22,7 +21,6 @@ describe('AppComponent', () => {
         provideRouter([]),
         provideMockStore(),
         provideTranslateService(),
-        provideNoopAnimations(),
         provideZonelessChangeDetection()
       ]
     }).compileComponents();

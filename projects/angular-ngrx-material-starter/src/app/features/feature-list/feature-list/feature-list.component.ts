@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AnimationsService } from '../../../core/animations/animations.service';
@@ -17,7 +17,7 @@ import { Feature, features } from '../feature-list.data';
     CommonModule,
     MatButtonModule,
     MatCardModule,
-    FontAwesomeModule,
+    MatIconModule,
     TranslatePipe
   ]
 })

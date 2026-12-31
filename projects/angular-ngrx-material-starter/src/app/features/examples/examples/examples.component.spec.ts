@@ -1,6 +1,5 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import {
   provideHttpClient,
@@ -19,12 +18,7 @@ describe('ExamplesComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        NoopAnimationsModule,
-        RouterModule,
-        ViewTransitionScopeDirective,
-        ExamplesComponent
-      ],
+      imports: [RouterModule, ViewTransitionScopeDirective, ExamplesComponent],
       providers: [
         provideMockStore({
           initialState: {

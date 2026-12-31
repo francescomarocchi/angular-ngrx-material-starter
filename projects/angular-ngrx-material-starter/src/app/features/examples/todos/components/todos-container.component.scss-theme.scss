@@ -1,15 +1,12 @@
 @use '@angular/material' as mat;
-@use 'sass:map';
 
 @mixin anms-todos-container-component-theme($theme) {
-  $accent: map.get($theme, accent);
-
   .todos-filter-menu-overlay {
     .active {
       color: mat.get-theme-color($theme, on-primary);
       background-color: mat.get-theme-color($theme, primary);
 
-      .fa-icon {
+      mat-icon {
         color: mat.get-theme-color($theme, surface);
       }
 

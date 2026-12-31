@@ -46,14 +46,6 @@ export const features: Feature[] = [
     documentation: 'https://rxjs.dev'
   },
   {
-    name: 'Bootstrap',
-    version: env.versions.bootstrap,
-    description: 'anms.features.bootstrap',
-    github: 'https://github.com/twbs/bootstrap',
-    documentation:
-      'https://getbootstrap.com/docs/5.3/getting-started/introduction/'
-  },
-  {
     name: 'TypeScript',
     version: env.versions.typescript,
     description: 'anms.features.typescript',
@@ -66,13 +58,6 @@ export const features: Feature[] = [
     description: 'anms.features.ngxtranslate',
     github: 'https://github.com/ngx-translate/core',
     documentation: 'https://github.com/ngx-translate/core'
-  },
-  {
-    name: 'Font Awesome',
-    version: env.versions.fontAwesome,
-    description: 'anms.features.fontawesome',
-    github: 'https://github.com/FortAwesome/Font-Awesome',
-    documentation: 'https://fontawesome.com/icons'
   },
   {
     name: 'Vitest',

@@ -13,7 +13,6 @@ import {
   MatSlideToggleChange,
   MatSlideToggleModule
 } from '@angular/material/slide-toggle';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Store, select } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -42,7 +41,6 @@ import { selectSettings } from '../../../core/settings/settings.selectors';
     MatIconModule,
     MatSelectModule,
     MatSlideToggleModule,
-    FontAwesomeModule,
     TranslatePipe
   ]
 })

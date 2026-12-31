@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
@@ -12,18 +13,18 @@ import { AUTH_KEY, AuthEffects } from './auth.effects';
 
 describe('AuthEffects', () => {
   let actions$: ReplaySubject<Action>;
-  let localStorageService: vi.Mocked<LocalStorageService>;
-  let router: vi.Mocked<Router>;
+  let localStorageService: Mocked<LocalStorageService>;
+  let router: Mocked<Router>;
   let effect: AuthEffects;
 
   beforeEach(() => {
     actions$ = new ReplaySubject<Action>(1);
     localStorageService = {
       setItem: vi.fn()
-    } as unknown as vi.Mocked<LocalStorageService>;
+    } as unknown as Mocked<LocalStorageService>;
     router = {
       navigate: vi.fn()
-    } as unknown as vi.Mocked<Router>;
+    } as unknown as Mocked<Router>;
 
     TestBed.configureTestingModule({
       providers: [

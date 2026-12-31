@@ -182,7 +182,7 @@ export class FormComponent {
   }
 
   update(form: Form): void {
-    this.store.dispatch(actionFormUpdate({ form }));
+    this.store.dispatch(actionFormUpdate({ form: { ...form, password: '' } }));
   }
 
   save(): void {

@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input
+} from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
   FormControl,
@@ -14,17 +20,15 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Store } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
-import { v4 as uuid } from 'uuid';
+import { combineLatest, map, Observable } from 'rxjs';
 
 import { AnimationsService } from '../../../../core/animations/animations.service';
 import { State } from '../../examples.state';
 import { actionBooksDeleteOne, actionBooksUpsertOne } from '../books.actions';
 import { Book } from '../books.model';
-import { selectAllBooks, selectSelectedBook } from '../books.selectors';
+import { selectAllBooks, selectBooksEntities } from '../books.selectors';
 
 interface BookForm {
   id: FormControl<string>;
@@ -48,7 +52,6 @@ interface BookForm {
     MatIconModule,
     MatInputModule,
     MatTooltipModule,
-    FontAwesomeModule,
     TranslatePipe
   ]
 })
@@ -58,8 +61,10 @@ export class CrudComponent {
   private readonly fb = inject(FormBuilder);
   readonly animationsService = inject(AnimationsService);
 
+  readonly id = input<string>();
+
   readonly bookFormGroup = this.fb.group<BookForm>({
-    id: new FormControl(uuid(), { nonNullable: true }),
+    id: new FormControl(crypto.randomUUID(), { nonNullable: true }),
     title: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required]
@@ -75,8 +80,10 @@ export class CrudComponent {
   });
 
   readonly books$: Observable<Book[]> = this.store.select(selectAllBooks);
-  readonly selectedBook$: Observable<Book | undefined> =
-    this.store.select(selectSelectedBook);
+  readonly selectedBook$: Observable<Book | undefined> = combineLatest([
+    this.store.select(selectBooksEntities),
+    toObservable(this.id)
+  ]).pipe(map(([entities, id]) => (id ? entities[id] : undefined)));
 
   isEditing = false;
 
@@ -98,7 +105,7 @@ export class CrudComponent {
   addNew(): void {
     this.bookFormGroup.reset();
     this.bookFormGroup.setValue({
-      id: uuid(),
+      id: crypto.randomUUID(),
       title: '',
       author: '',
       description: ''

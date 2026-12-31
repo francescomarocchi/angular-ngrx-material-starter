@@ -8,16 +8,14 @@ mat-card {
   cursor: pointer;
 }
 
-.mat-fab {
-  .fa-icon {
-    position: relative;
-    top: 4px;
-  }
-}
-
 .add {
   margin: 20px auto 0;
   display: block;
+
+  mat-icon {
+    position: relative;
+    top: 2px;
+  }
 }
 
 .col-md-6 {

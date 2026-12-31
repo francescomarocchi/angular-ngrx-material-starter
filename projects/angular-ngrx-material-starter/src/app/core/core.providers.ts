@@ -7,10 +7,10 @@ import {
   provideBrowserGlobalErrorListeners
 } from '@angular/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { MatIconRegistry } from '@angular/material/icon';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { TitleStrategy } from '@angular/router';
-import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
@@ -18,7 +18,6 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { environment } from '../../environments/environment';
 import { AppErrorHandler } from './error-handler/app-error-handler.service';
 import { httpErrorInterceptor } from './http-interceptors/http-error.interceptor';
-import { APP_ICONS } from './icons';
 import { AppTitleStrategy } from './title/app-title.strategy';
 
 export function provideCore(): EnvironmentProviders {
@@ -39,7 +38,11 @@ export function provideCore(): EnvironmentProviders {
       fallbackLang: 'en',
       lang: 'en'
     }),
-    provideAppInitializer(() => inject(FaIconLibrary).addIcons(...APP_ICONS)),
+    provideAppInitializer(() => {
+      inject(MatIconRegistry).setDefaultFontSetClass(
+        'material-symbols-outlined'
+      );
+    }),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     ...(environment.production
       ? []

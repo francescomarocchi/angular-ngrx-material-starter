@@ -1,7 +1,6 @@
 import type { MockInstance } from 'vitest';
 import { By } from '@angular/platform-browser';
 import { HarnessLoader } from '@angular/cdk/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
@@ -61,7 +60,7 @@ describe('TodosComponent', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TodosContainerComponent],
+      imports: [TodosContainerComponent],
       providers: [
         provideMockStore(),
         provideZonelessChangeDetection(),
@@ -125,8 +124,7 @@ describe('TodosComponent', () => {
 
     const inputEvent = new Event('input', {
       bubbles: true,
-      cancelable: true,
-      shiftKey: false
+      cancelable: true
     });
 
     getTodoInput().nativeElement.value = 'hello world';
@@ -186,8 +184,7 @@ describe('TodosComponent', () => {
 
     const inputEvent = new Event('input', {
       bubbles: true,
-      cancelable: true,
-      shiftKey: false
+      cancelable: true
     });
 
     getTodoInput().nativeElement.value = 'add';
@@ -211,8 +208,7 @@ describe('TodosComponent', () => {
 
     const inputEvent = new Event('input', {
       bubbles: true,
-      cancelable: true,
-      shiftKey: false
+      cancelable: true
     });
 
     getTodoInput().nativeElement.value = 'hello world';

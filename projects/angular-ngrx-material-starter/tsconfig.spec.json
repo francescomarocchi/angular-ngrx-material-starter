@@ -7,6 +7,5 @@
     "emitDecoratorMetadata": true,
     "target": "es2022"
   },
-  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"],
-  "files": ["src/test-setup.ts"]
+  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"]
 }

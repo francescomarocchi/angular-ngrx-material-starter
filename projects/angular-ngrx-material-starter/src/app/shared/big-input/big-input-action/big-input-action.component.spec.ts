@@ -1,4 +1,3 @@
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -7,7 +6,7 @@ import { BigInputActionComponent } from './big-input-action.component';
 
 @Component({
   selector: 'anms-host-for-test',
-  template: '',
+  template: '<anms-big-input-action></anms-big-input-action>',
   imports: [BigInputActionComponent]
 })
 class HostComponent {
@@ -35,7 +34,7 @@ describe('BigInputActionComponent', () => {
 
   beforeEach(() =>
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule],
+      imports: [],
       providers: [provideZonelessChangeDetection()]
     })
   );
@@ -61,13 +60,12 @@ describe('BigInputActionComponent', () => {
     expect(getButton().nativeElement.disabled).toBeTruthy();
   });
 
-  it('should display icon if fontSet and fontIcon properties are set', () => {
+  it('should display icon if icon property is set', () => {
     const template =
-      '<anms-big-input-action fontSet="fas" fontIcon="trash"></anms-big-input-action>';
+      '<anms-big-input-action icon="delete"></anms-big-input-action>';
     fixture = createHostComponent(template);
     expect(getIcon()).toBeTruthy();
-    expect(getIcon().nativeElement.classList.contains('trash')).toBeTruthy();
-    expect(getIcon().nativeElement.classList.contains('fas')).toBeTruthy();
+    expect(getIcon().nativeElement.textContent.trim()).toBe('delete');
   });
 
   it('should display label with provided text when label property is set', () => {
@@ -82,7 +80,7 @@ describe('BigInputActionComponent', () => {
     const template =
       '<anms-big-input-action (action)="actionHandler()"></anms-big-input-action>';
     fixture = createHostComponent(template);
-    vi.spyOn(component, 'actionHandler').mockImplementation();
+    vi.spyOn(component, 'actionHandler').mockImplementation(() => {});
     getButton().triggerEventHandler('click', {});
     expect(component.actionHandler).toHaveBeenCalled();
   });

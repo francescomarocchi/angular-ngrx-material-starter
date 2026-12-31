@@ -1,11 +1,10 @@
-import { v4 as uuid } from 'uuid';
 import { createAction, props } from '@ngrx/store';
 
 import { TodosFilter } from './todos.model';
 
 export const actionTodosAdd = createAction(
   '[Todos] Add',
-  (name: string, id: string = uuid()) => ({ name, id })
+  (name: string, id: string = crypto.randomUUID()) => ({ name, id })
 );
 
 export const actionTodosToggle = createAction(

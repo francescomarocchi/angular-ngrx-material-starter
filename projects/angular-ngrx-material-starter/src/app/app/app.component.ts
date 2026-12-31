@@ -15,7 +15,6 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Store, select } from '@ngrx/store';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, map } from 'rxjs';
@@ -51,7 +50,6 @@ import {
     MatSelectModule,
     MatSnackBarModule,
     MatButtonModule,
-    FontAwesomeModule,
     TranslatePipe,
     ViewTransitionScopeDirective
   ]

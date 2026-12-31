@@ -1,6 +1,5 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
@@ -15,7 +14,6 @@ describe('AboutComponent', () => {
       imports: [AboutComponent],
       providers: [
         provideRouter([]),
-        provideNoopAnimations(),
         provideZonelessChangeDetection(),
         provideTranslateService()
       ]

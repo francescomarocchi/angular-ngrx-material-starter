@@ -3,7 +3,6 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
@@ -33,7 +32,6 @@ describe('SettingsComponent', () => {
       imports: [SettingsContainerComponent],
       providers: [
         provideMockStore(),
-        provideNoopAnimations(),
         provideZonelessChangeDetection(),
         provideTranslateService()
       ]

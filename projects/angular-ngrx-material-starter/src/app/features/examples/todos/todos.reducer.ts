@@ -1,14 +1,13 @@
-import { v4 as uuid } from 'uuid';
 import { createReducer, on, Action } from '@ngrx/store';
 import * as todoAction from './todos.actions';
 import { Todo, TodosState } from './todos.model';
 
 export const initialState: TodosState = {
   items: [
-    { id: uuid(), name: 'Open Todo list example', done: true },
-    { id: uuid(), name: 'Check the other examples', done: false },
+    { id: crypto.randomUUID(), name: 'Open Todo list example', done: true },
+    { id: crypto.randomUUID(), name: 'Check the other examples', done: false },
     {
-      id: uuid(),
+      id: crypto.randomUUID(),
       name: 'Use Angular ngRx Material Starter in your project',
       done: false
     }

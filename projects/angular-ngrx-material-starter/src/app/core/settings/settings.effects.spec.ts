@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import { expect } from 'vitest';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,31 +23,31 @@ const scheduler = new TestScheduler((actual, expected) =>
 );
 
 describe('SettingsEffects', () => {
-  let localStorageService: vi.Mocked<LocalStorageService>;
-  let overlayContainer: vi.Mocked<OverlayContainer>;
-  let animationsService: vi.Mocked<AnimationsService>;
-  let translateService: vi.Mocked<TranslateService>;
-  let store: vi.Mocked<Store<AppState>>;
+  let localStorageService: Mocked<LocalStorageService>;
+  let overlayContainer: Mocked<OverlayContainer>;
+  let animationsService: Mocked<AnimationsService>;
+  let translateService: Mocked<TranslateService>;
+  let store: Mocked<Store<AppState>>;
   let effect: SettingsEffects;
 
   beforeEach(() => {
     localStorageService = {
       setItem: vi.fn()
-    } as unknown as vi.Mocked<LocalStorageService>;
+    } as unknown as Mocked<LocalStorageService>;
     overlayContainer = {
       getContainerElement: vi.fn()
-    } as unknown as vi.Mocked<OverlayContainer>;
+    } as unknown as Mocked<OverlayContainer>;
     animationsService = {
       updateRouteAnimationType: vi.fn()
-    } as unknown as vi.Mocked<AnimationsService>;
+    } as unknown as Mocked<AnimationsService>;
     translateService = {
       use: vi.fn()
-    } as unknown as vi.Mocked<TranslateService>;
+    } as unknown as Mocked<TranslateService>;
     store = {
       pipe: vi.fn(),
       select: vi.fn(),
       dispatch: vi.fn()
-    } as unknown as vi.Mocked<Store<AppState>>;
+    } as unknown as Mocked<Store<AppState>>;
 
     TestBed.configureTestingModule({
       providers: [

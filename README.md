@@ -13,10 +13,11 @@ scaffolding or demo-only features.
 - NgRx 22 for state, effects, entity and DevTools
 - Angular Material 22 with four M3 themes and runtime theme switching
 - `@ngx-translate/core` for runtime translations, including RTL languages
-- SCSS + Bootstrap grid/utilities
-- Vitest for unit tests
+- SCSS with native layout utilities (no Bootstrap)
+- Material Symbols icons
+- Vitest for unit tests via the Angular CLI unit-test builder
 - Playwright for end-to-end tests
-- ESLint flat config + Prettier
+- ESLint flat config (TypeScript + templates) + Prettier
 
 ## Getting started
 
@@ -36,6 +37,8 @@ The app is served on [http://localhost:4200](http://localhost:4200).
   server
 - `npm test` – run unit tests once
 - `npm run test:watch` – run unit tests in watch mode
+- `npm run test:ui` – open the Vitest UI
+- `npm run test:coverage` – run unit tests with coverage
 - `npm run e2e` – run Playwright tests
 - `npm run e2e:ui` – run Playwright in UI mode
 - `npm run e2e:install` – install the Chromium browser used by CI

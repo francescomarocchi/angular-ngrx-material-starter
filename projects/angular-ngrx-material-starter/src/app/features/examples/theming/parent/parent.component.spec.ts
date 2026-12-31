@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { provideZonelessChangeDetection } from '@angular/core';
@@ -12,7 +11,7 @@ describe('ParentComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, ParentComponent, ChildComponent],
+      imports: [ParentComponent, ChildComponent],
       providers: [provideZonelessChangeDetection(), provideTranslateService()]
     }).compileComponents();
   });

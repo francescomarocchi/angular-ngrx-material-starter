@@ -1,7 +1,9 @@
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
-import angularPlugin from '@angular-eslint/eslint-plugin';
+import angular from 'angular-eslint';
 import prettier from 'eslint-config-prettier/flat';
+import tseslint from 'typescript-eslint';
+
+const tsFiles = ['**/*.ts'];
+const htmlFiles = ['**/*.html'];
 
 export default [
   {
@@ -14,21 +16,18 @@ export default [
       'test-results/**'
     ]
   },
+  ...tseslint.configs.recommended.map((config) => ({
+    ...config,
+    files: tsFiles
+  })),
+  ...angular.configs.tsRecommended.map((config) => ({
+    ...config,
+    files: tsFiles
+  })),
   {
-    files: ['**/*.ts'],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module'
-      }
-    },
-    plugins: {
-      '@typescript-eslint': tsPlugin,
-      '@angular-eslint': angularPlugin
-    },
+    files: tsFiles,
+    processor: angular.processInlineTemplates,
     rules: {
-      ...tsPlugin.configs.recommended.rules,
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
@@ -56,6 +55,14 @@ export default [
       'spaced-comment': ['error', 'always', { markers: ['/'] }]
     }
   },
+  ...angular.configs.templateRecommended.map((config) => ({
+    ...config,
+    files: htmlFiles
+  })),
+  ...angular.configs.templateAccessibility.map((config) => ({
+    ...config,
+    files: htmlFiles
+  })),
   {
     files: ['**/environments/*.ts'],
     rules: {

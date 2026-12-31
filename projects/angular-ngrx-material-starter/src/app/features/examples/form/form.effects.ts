@@ -18,7 +18,9 @@ export class FormEffects {
       this.actions$.pipe(
         ofType(actionFormUpdate),
         tap((action) =>
-          this.localStorageService.setItem(FORM_KEY, { form: action.form })
+          this.localStorageService.setItem(FORM_KEY, {
+            form: { ...action.form, password: '' }
+          })
         )
       ),
     { dispatch: false }

@@ -34,10 +34,12 @@ mat-card {
   }
 
   a {
-    fa-icon {
+    mat-icon {
       position: relative;
       bottom: 2px;
-      font-size: 16px;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
       margin: 6px;
     }
   }

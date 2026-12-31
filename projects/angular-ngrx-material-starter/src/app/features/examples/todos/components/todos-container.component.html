@@ -11,9 +11,7 @@
       >
         <anms-big-input-action
           color="accent"
-          faIcon="plus"
-          fontIcon="plus"
-          fontSet="fas"
+          icon="add"
           matTooltipPosition="before"
           [disabled]="isAddTodoDisabled"
           [matTooltip]="'anms.examples.todos.tooltip.add' | translate"
@@ -21,9 +19,7 @@
         />
         <anms-big-input-action
           color="warn"
-          faIcon="trash"
-          fontIcon="trash"
-          fontSet="fas"
+          icon="delete"
           matTooltipPosition="after"
           [disabled]="(removeDoneDisabled$ | async) || false"
           [matTooltip]="'anms.examples.todos.tooltip.remove' | translate"
@@ -42,7 +38,7 @@
             mat-icon-button
             [matMenuTriggerFor]="todosFilter"
           >
-            <fa-icon icon="filter" />
+            <mat-icon>filter_list</mat-icon>
           </button>
           <mat-menu
             class="todos-filter-menu-overlay"
@@ -54,9 +50,7 @@
               (click)="onFilterTodos('ALL')"
               [class.active]="(filter$ | async) === 'ALL'"
             >
-              <mat-icon>
-                <fa-icon icon="tasks" />
-              </mat-icon>
+              <mat-icon>format_list_bulleted</mat-icon>
               <span>{{ 'anms.examples.todos.filter.all' | translate }}</span>
             </button>
             <button
@@ -64,9 +58,7 @@
               (click)="onFilterTodos('DONE')"
               [class.active]="(filter$ | async) === 'DONE'"
             >
-              <mat-icon>
-                <fa-icon icon="check" />
-              </mat-icon>
+              <mat-icon>check</mat-icon>
               <span>{{ 'anms.examples.todos.filter.done' | translate }}</span>
             </button>
             <button
@@ -74,9 +66,7 @@
               (click)="onFilterTodos('ACTIVE')"
               [class.active]="(filter$ | async) === 'ACTIVE'"
             >
-              <mat-icon>
-                <fa-icon icon="square" />
-              </mat-icon>
+              <mat-icon>check_box_outline_blank</mat-icon>
               <span>{{ 'anms.examples.todos.filter.active' | translate }}</span>
             </button>
           </mat-menu>
@@ -112,8 +102,11 @@
             />
             <span
               class="todo-label"
+              role="button"
+              tabindex="0"
               [ngClass]="{ 'todo-label-done': todo.done }"
               (click)="onToggleTodo(todo)"
+              (keyup.enter)="onToggleTodo(todo)"
             >
               &nbsp;{{ todo.name }}&nbsp;
             </span>

@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const port = 4300;
+const baseURL =
+  process.env['PLAYWRIGHT_TEST_BASE_URL'] ?? `http://localhost:${port}`;
+
 export default defineConfig({
   testDir: './projects/angular-ngrx-material-starter/e2e/src',
   fullyParallel: true,
@@ -8,12 +12,12 @@ export default defineConfig({
   workers: process.env['CI'] ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: process.env['PLAYWRIGHT_TEST_BASE_URL'] ?? 'http://localhost:4200',
+    baseURL,
     trace: 'on-first-retry'
   },
   webServer: {
-    command: 'npm start -- --port 4200',
-    url: 'http://localhost:4200',
+    command: `npm start -- --port ${port}`,
+    url: `http://localhost:${port}`,
     reuseExistingServer: !process.env['CI'],
     timeout: 120_000
   },

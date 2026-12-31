@@ -27,10 +27,11 @@
               <a
                 mat-button
                 [href]="feature.github"
+                [attr.aria-label]="feature.name + ' GitHub'"
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <fa-icon [icon]="['fab', 'github']" />
+                <mat-icon>code</mat-icon>
               </a>
             }
             <a
@@ -39,7 +40,7 @@
               rel="noopener noreferrer"
               target="_blank"
             >
-              <fa-icon icon="book" />
+              <mat-icon>menu_book</mat-icon>
               {{ 'anms.features.documentation' | translate }}
             </a>
             @if (feature.medium) {
@@ -49,7 +50,7 @@
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                <fa-icon [icon]="['fab', 'medium-m']" />
+                <mat-icon>article</mat-icon>
                 {{ 'anms.features.guide' | translate }}
               </a>
             }

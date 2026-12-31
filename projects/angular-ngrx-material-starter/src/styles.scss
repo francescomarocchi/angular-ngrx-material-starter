@@ -4,8 +4,7 @@
 
 @use 'styles-variables';
 
-@use 'bootstrap/scss/bootstrap-reboot';
-@use 'bootstrap/scss/bootstrap-grid';
+@use './styles-layout' as *;
 @use './styles-reset' as *;
 @use './styles-reset.scss-theme' as *;
 @use './styles-animations' as *;
@@ -26,9 +25,7 @@
 @use './app/features/examples/theming/child/child.component.scss-theme' as *;
 @use './app/features/examples/examples/examples.component.scss-theme' as *;
 
-@include mat.all-component-typographies();
 @include mat.elevation-classes();
-@include mat.app-background();
 
 // Custom Components Theme - TODO: destroy and use variables!
 @mixin custom-components-theme($theme) {

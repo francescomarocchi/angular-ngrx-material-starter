@@ -3,7 +3,6 @@ import {
   DebugElement,
   provideZonelessChangeDetection
 } from '@angular/core';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BigInputComponent } from './big-input.component';
@@ -36,7 +35,7 @@ describe('BigInputComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, HostComponent],
+      imports: [HostComponent],
       providers: [provideZonelessChangeDetection()]
     });
     fixture = TestBed.createComponent(HostComponent);

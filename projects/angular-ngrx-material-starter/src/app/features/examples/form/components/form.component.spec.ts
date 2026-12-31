@@ -10,7 +10,6 @@ import { MatDatepickerInputHarness } from '@angular/material/datepicker/testing'
 import { MatInputHarness } from '@angular/material/input/testing';
 import { MatSlideToggleHarness } from '@angular/material/slide-toggle/testing';
 import { MatSliderHarness } from '@angular/material/slider/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
@@ -79,7 +78,6 @@ describe('FormComponent', () => {
         provideMockStore(),
         NotificationService,
         provideNativeDateAdapter(),
-        provideNoopAnimations(),
         provideZonelessChangeDetection(),
         provideTranslateService()
       ]
@@ -189,7 +187,7 @@ describe('FormComponent', () => {
     component.submit();
 
     expect(dispatchSpy).toHaveBeenCalledWith(
-      actionFormUpdate({ form: VALID_FORM })
+      actionFormUpdate({ form: { ...VALID_FORM, password: '' } })
     );
     expect(notificationSpy).toHaveBeenCalledTimes(1);
   });

@@ -3,12 +3,12 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import {
   PreloadAllModules,
   provideRouter,
+  withComponentInputBinding,
   withInMemoryScrolling,
   withPreloading,
   withViewTransitions
 } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
-import { provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 
 import { AppComponent } from './app/app/app.component';
@@ -24,6 +24,7 @@ bootstrapApplication(AppComponent, {
     provideCore(),
     provideRouter(
       routes,
+      withComponentInputBinding(),
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled'
       }),
@@ -31,7 +32,6 @@ bootstrapApplication(AppComponent, {
       withViewTransitions()
     ),
     provideStore(reducers, { metaReducers }),
-    provideRouterStore(),
     provideEffects([AuthEffects, SettingsEffects])
   ]
 }).catch((error) => console.error(error));

@@ -10,7 +10,7 @@
       routerLinkActive
       #rla="routerLinkActive"
       [active]="rla.isActive"
-      [disabled]="e.auth && !(isAuthenticated$ | async)"
+      [disabled]="e.auth && (isAuthenticated$ | async) === false"
     >
       {{ e.label | translate }}
     </a>
@@ -26,7 +26,7 @@
       <mat-option
         [value]="e"
         [routerLink]="e.link"
-        [disabled]="e.auth && !(isAuthenticated$ | async)"
+        [disabled]="e.auth && (isAuthenticated$ | async) === false"
       >
         {{ e.label | translate }}
       </mat-option>

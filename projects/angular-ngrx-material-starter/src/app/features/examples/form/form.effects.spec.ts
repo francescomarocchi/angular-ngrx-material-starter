@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { getEffectsMetadata } from '@ngrx/effects';
@@ -12,7 +13,7 @@ import { Form } from './form.model';
 import { actionFormUpdate } from './form.actions';
 
 describe('FormEffects', () => {
-  let localStorageService: vi.Mocked<LocalStorageService>;
+  let localStorageService: Mocked<LocalStorageService>;
   let actions$: ReplaySubject<Action>;
   let effect: FormEffects;
 
@@ -20,7 +21,7 @@ describe('FormEffects', () => {
     actions$ = new ReplaySubject<Action>(1);
     localStorageService = {
       setItem: vi.fn()
-    } as unknown as vi.Mocked<LocalStorageService>;
+    } as unknown as Mocked<LocalStorageService>;
 
     TestBed.configureTestingModule({
       providers: [
@@ -57,7 +58,7 @@ describe('FormEffects', () => {
       actions$.next(actionFormUpdate({ form }));
 
       expect(localStorageService.setItem).toHaveBeenCalledWith(FORM_KEY, {
-        form
+        form: { ...form, password: '' }
       });
     });
   });
