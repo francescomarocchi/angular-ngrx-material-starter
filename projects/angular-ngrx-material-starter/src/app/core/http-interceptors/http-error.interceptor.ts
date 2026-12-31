@@ -1,32 +1,19 @@
-import { Injector, ErrorHandler, inject, Service } from '@angular/core';
-import {
-  HttpEvent,
-  HttpInterceptor,
-  HttpHandler,
-  HttpRequest,
-  HttpErrorResponse
-} from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { inject } from '@angular/core';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { catchError, throwError } from 'rxjs';
 
-/** Passes HttpErrorResponse to application-wide error handler */
-@Service({ autoProvided: false })
-export class HttpErrorInterceptor implements HttpInterceptor {
-  private injector = inject(Injector);
+import { ErrorHandler } from '@angular/core';
 
-  intercept(
-    request: HttpRequest<any>,
-    next: HttpHandler
-  ): Observable<HttpEvent<any>> {
-    return next.handle(request).pipe(
-      tap({
-        error: (err: any) => {
-          if (err instanceof HttpErrorResponse) {
-            const appErrorHandler = this.injector.get(ErrorHandler);
-            appErrorHandler.handleError(err);
-          }
-        }
-      })
-    );
-  }
-}
+/** Passes HttpErrorResponse to the application-wide error handler. */
+export const httpErrorInterceptor: HttpInterceptorFn = (request, next) => {
+  const errorHandler = inject(ErrorHandler);
+
+  return next(request).pipe(
+    catchError((error: unknown) => {
+      if (error instanceof HttpErrorResponse) {
+        errorHandler.handleError(error);
+      }
+      return throwError(() => error);
+    })
+  );
+};

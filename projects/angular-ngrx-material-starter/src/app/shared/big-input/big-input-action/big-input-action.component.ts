@@ -1,17 +1,20 @@
 import {
-  Component,
   ChangeDetectionStrategy,
+  Component,
   input,
   output
 } from '@angular/core';
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'anms-big-input-action',
   templateUrl: './big-input-action.component.html',
   styleUrls: ['./big-input-action.component.scss'],
-  standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatButtonModule, MatIconModule, FontAwesomeModule]
 })
 export class BigInputActionComponent {
   readonly disabled = input(false);
@@ -23,10 +26,7 @@ export class BigInputActionComponent {
 
   readonly action = output<void>();
 
-  hasFocus = false;
-
-  onClick() {
-    // TODO: The 'emit' function requires a mandatory void argument
+  onClick(): void {
     this.action.emit();
   }
 }

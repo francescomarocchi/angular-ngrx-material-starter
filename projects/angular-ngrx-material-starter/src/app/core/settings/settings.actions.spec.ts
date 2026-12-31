@@ -1,7 +1,6 @@
 import {
   actionSettingsChangeAnimationsElements,
   actionSettingsChangeAnimationsPage,
-  actionSettingsChangeAnimationsPageDisabled,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
   actionSettingsChangeLanguage,
@@ -36,17 +35,6 @@ describe('Settings Actions', () => {
 
     expect(action.type).toEqual(actionSettingsChangeAnimationsPage.type);
     expect(action.pageAnimations).toEqual(true);
-  });
-
-  it('should create ActionSettingsChangeAnimationsPageDisabled action', () => {
-    const action = actionSettingsChangeAnimationsPageDisabled({
-      pageAnimationsDisabled: true
-    });
-
-    expect(action.type).toEqual(
-      actionSettingsChangeAnimationsPageDisabled.type
-    );
-    expect(action.pageAnimationsDisabled).toEqual(true);
   });
 
   it('should create ActionSettingsChangeAutoNightMode action', () => {

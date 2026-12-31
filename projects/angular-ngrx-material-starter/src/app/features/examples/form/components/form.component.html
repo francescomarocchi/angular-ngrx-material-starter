@@ -1,182 +1,199 @@
 @let stagger = animationsService.stagger() ?? '';
 @let t = translations();
 
-<div class="container"
-     rtl>
+<div class="container">
   <div class="row">
     <div class="col">
-      <h1 class="main-heading">{{t.title}}</h1>
+      <h1 class="main-heading">{{ t.title }}</h1>
     </div>
   </div>
 
-  <form [formRoot]="form"
-        (submit)="submit()">
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
     <div class="row justify-content-center">
       <div class="col-md-8">
         <mat-card>
           <span class="d-flex justify-content-between align-items-center">
-            <h2>{{t.subtitle}}</h2>
-            <mat-slide-toggle [formField]="form.autosave">
+            <h2>{{ t.subtitle }}</h2>
+            <mat-slide-toggle formControlName="autosave">
               {{ t.autosave }}
             </mat-slide-toggle>
           </span>
           <div class="row">
-            <mat-form-field class="col"
-                            style="--index: 1;"
-                            [animate.enter]="stagger">
-              <input id="username"
-                     matInput
-                     placeholder="{{t.username}}"
-                     [formField]="form.username">
-              @if (form.username().invalid()) {
-                <mat-error>
-                  {{t.username}}
-                  {{t.required}}
-                </mat-error>
+            <mat-form-field
+              class="col"
+              style="--index: 1"
+              [animate.enter]="stagger"
+            >
+              <input
+                id="username"
+                matInput
+                placeholder="{{ t.username }}"
+                formControlName="username"
+              />
+              @if (isInvalid('username')) {
+                <mat-error>{{ t.username }} {{ t.required }}</mat-error>
               }
             </mat-form-field>
-            <mat-form-field class="col"
-                            style="--index: 2;"
-                            [animate.enter]="stagger">
-              <input id="password"
-                     matInput
-                     type="password"
-                     placeholder="{{t.password}}"
-                     [formField]="form.password">
-              @if (form.password().invalid()) {
-                <mat-error>
-                  {{t.password}}
-                  {{t.required}}
-                </mat-error>
+            <mat-form-field
+              class="col"
+              style="--index: 2"
+              [animate.enter]="stagger"
+            >
+              <input
+                id="password"
+                matInput
+                type="password"
+                placeholder="{{ t.password }}"
+                formControlName="password"
+              />
+              @if (isInvalid('password')) {
+                <mat-error>{{ t.password }} {{ t.required }}</mat-error>
               }
             </mat-form-field>
           </div>
           <div class="row">
-            <mat-form-field class="col"
-                            style="--index: 3;"
-                            [animate.enter]="stagger">
-              <input id="email"
-                     matInput
-                     placeholder="{{t.email}}"
-                     type="email"
-                     [formField]="form.email">
+            <mat-form-field
+              class="col"
+              style="--index: 3"
+              [animate.enter]="stagger"
+            >
+              <input
+                id="email"
+                matInput
+                placeholder="{{ t.email }}"
+                type="email"
+                formControlName="email"
+              />
               <mat-error>
-                @for (error of form.email().errors(); track error.kind) {
-                  @if (error.kind === 'required') {
-                    {{t.email}}
-                    {{t.required}}
-                  }
-                  @if (error.kind === 'email') {
-                    {{t.email}}
-                    {{t.invalidEmail}}
-                  }
+                @if (hasError('email', 'required')) {
+                  {{ t.email }} {{ t.required }}
+                }
+                @if (hasError('email', 'email')) {
+                  {{ t.email }} {{ t.invalidEmail }}
                 }
               </mat-error>
             </mat-form-field>
           </div>
           <div class="row">
-            <mat-form-field class="col"
-                            style="--index: 4;"
-                            [animate.enter]="stagger">
-              <input id="birthday"
-                     matInput
-                     placeholder="{{t.birthday}}"
-                     [formField]="form.birthday"
-                     [matDatepicker]="picker">
-              <mat-datepicker-toggle matSuffix
-                                     [for]="picker" />
+            <mat-form-field
+              class="col"
+              style="--index: 4"
+              [animate.enter]="stagger"
+            >
+              <input
+                id="birthday"
+                matInput
+                placeholder="{{ t.birthday }}"
+                formControlName="birthday"
+                [matDatepicker]="picker"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="picker"
+              />
               <mat-datepicker #picker />
-              <mat-error>
-                @for (error of form.birthday().errors(); track error.kind) {
-                  @if (error.kind === 'required') {
-                    {{t.birthday}}
-                    {{t.required}}
-                  }
-                }
-              </mat-error>
+              @if (isInvalid('birthday')) {
+                <mat-error>{{ t.birthday }} {{ t.required }}</mat-error>
+              }
             </mat-form-field>
           </div>
           <div class="row">
-            <mat-form-field class="col"
-                            style="--index: 5;"
-                            [animate.enter]="stagger">
-              <textarea id="description"
-                        #autosize="cdkTextareaAutosize"
-                        matInput
-                        placeholder="{{t.description}}"
-                        cdkTextareaAutosize
-                        cdkAutosizeMinRows="3"
-                        cdkAutosizeMaxRows="10"
-                        [formField]="form.description"></textarea>
-              <mat-hint align="end">{{ form.description().value().length }} /
-                1000
+            <mat-form-field
+              class="col"
+              style="--index: 5"
+              [animate.enter]="stagger"
+            >
+              <textarea
+                id="description"
+                #autosize="cdkTextareaAutosize"
+                matInput
+                placeholder="{{ t.description }}"
+                cdkTextareaAutosize
+                cdkAutosizeMinRows="3"
+                cdkAutosizeMaxRows="10"
+                formControlName="description"
+              ></textarea>
+              <mat-hint align="end">
+                {{ form.controls.description.value.length }} / 1000
               </mat-hint>
               <mat-error>
-                @for (error of form.description().errors(); track error.kind) {
-                  @if (error.kind === 'required') {
-                    {{t.description}}
-                    {{t.required}}
-                  }
-                  @if (error.kind === 'minLength') {
-                    {{t.description}}
-                    {{t.minLength}} 10
-                  }
-                  @if (error.kind === 'maxLength') {
-                    {{t.description}}
-                    {{t.maxLength}} 1000
-                  }
+                @if (hasError('description', 'required')) {
+                  {{ t.description }} {{ t.required }}
+                }
+                @if (hasError('description', 'minLength')) {
+                  {{ t.description }} {{ t.minLength }} 10
+                }
+                @if (hasError('description', 'maxLength')) {
+                  {{ t.description }} {{ t.maxLength }} 1000
                 }
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="row"
-               style="--index: 6;"
-               [animate.enter]="stagger">
+          <div
+            class="row"
+            style="--index: 6"
+            [animate.enter]="stagger"
+          >
             <div class="col">
-              <label>{{t.rating}}</label>
-              <br>
-              <mat-slider min="1"
-                          max="10">
-                <input matSliderThumb
-                       [formField]="form.rating" />
+              <label>{{ t.rating }}</label>
+              <br />
+              <mat-slider
+                min="1"
+                max="10"
+              >
+                <input
+                  matSliderThumb
+                  formControlName="rating"
+                />
               </mat-slider>
             </div>
           </div>
           <div class="row">
-            <mat-checkbox class="col"
-                          style="--index: 7;"
-                          [animate.enter]="stagger"
-                          [formField]="form.requestGift">
-              {{t.requestGift}}
+            <mat-checkbox
+              class="col"
+              style="--index: 7"
+              [animate.enter]="stagger"
+              formControlName="requestGift"
+            >
+              {{ t.requestGift }}
             </mat-checkbox>
           </div>
           <div class="row buttons d-flex justify-content-between pad">
-            <button mat-raised-button
-                    color="primary"
-                    style="--index: 8;"
-                    [animate.enter]="stagger">
-              {{t.send}}
+            <button
+              type="submit"
+              mat-raised-button
+              color="primary"
+              style="--index: 8"
+              [animate.enter]="stagger"
+            >
+              {{ t.send }}
             </button>
-            <button type="button"
-                    mat-raised-button
-                    color="accent"
-                    style="--index: 9;"
-                    [animate.enter]="stagger"
-                    [disabled]="form.autosave().value()"
-                    (click)="save()">
-              {{t.save}}
+            <button
+              type="button"
+              mat-raised-button
+              color="accent"
+              style="--index: 9"
+              [animate.enter]="stagger"
+              [disabled]="form.controls.autosave.value"
+              (click)="save()"
+            >
+              {{ t.save }}
             </button>
-            <button type="button"
-                    mat-raised-button
-                    style="--index: 10;"
-                    [animate.enter]="stagger"
-                    (click)="reset()">
-              {{t.reset}}
+            <button
+              type="button"
+              mat-raised-button
+              style="--index: 10"
+              [animate.enter]="stagger"
+              (click)="reset()"
+            >
+              {{ t.reset }}
             </button>
           </div>
         </mat-card>
       </div>
     </div>
   </form>
-
 </div>

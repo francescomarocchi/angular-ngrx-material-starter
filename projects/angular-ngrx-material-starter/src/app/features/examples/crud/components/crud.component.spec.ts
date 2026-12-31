@@ -4,8 +4,6 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { SharedModule } from '../../../../shared/shared.module';
-
 import { provideZonelessChangeDetection } from '@angular/core';
 import { selectAllBooks, selectSelectedBook } from '../books.selectors';
 import { CrudComponent } from './crud.component';
@@ -17,12 +15,7 @@ describe('CrudComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        SharedModule,
-        NoopAnimationsModule,
-        RouterTestingModule,
-        CrudComponent
-      ],
+      imports: [NoopAnimationsModule, RouterTestingModule, CrudComponent],
       providers: [
         provideMockStore(),
         provideZonelessChangeDetection(),

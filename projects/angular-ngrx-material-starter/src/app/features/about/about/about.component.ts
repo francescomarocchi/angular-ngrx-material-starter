@@ -1,16 +1,17 @@
-import { Component, inject } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AnimationsService } from '../../../core/core.module';
-import { SharedModule } from '../../../shared/shared.module';
+
+import { AnimationsService } from '../../../core/animations/animations.service';
 
 @Component({
   selector: 'anms-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.scss'],
-  imports: [TranslatePipe, SharedModule]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatButtonModule, RouterLink, TranslatePipe]
 })
 export class AboutComponent {
-  animationsService = inject(AnimationsService);
-  releaseButler = 'assets/release-butler.png';
+  readonly animationsService = inject(AnimationsService);
 }

@@ -1,34 +1,29 @@
-import { expect } from 'vitest';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { Actions, getEffectsMetadata } from '@ngrx/effects';
+import { getEffectsMetadata } from '@ngrx/effects';
 import { provideMockActions } from '@ngrx/effects/testing';
+import { Action } from '@ngrx/store';
 import { ReplaySubject } from 'rxjs';
-import { TestScheduler } from 'rxjs/testing';
 
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { authLogin, authLogout } from './auth.actions';
 import { AUTH_KEY, AuthEffects } from './auth.effects';
-import { TestBed } from '@angular/core/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
-
-const scheduler = new TestScheduler((actual, expected) =>
-  expect(actual).toEqual(expected)
-);
 
 describe('AuthEffects', () => {
-  let actions$: ReplaySubject<Actions>;
-  let localStorageService: jest.Mocked<LocalStorageService>;
-  let router: jest.Mocked<Router>;
+  let actions$: ReplaySubject<Action>;
+  let localStorageService: vi.Mocked<LocalStorageService>;
+  let router: vi.Mocked<Router>;
   let effect: AuthEffects;
 
   beforeEach(() => {
-    actions$ = new ReplaySubject<Actions>(1);
+    actions$ = new ReplaySubject<Action>(1);
     localStorageService = {
-      setItem: jest.fn()
-    } as unknown as jest.Mocked<LocalStorageService>;
+      setItem: vi.fn()
+    } as unknown as vi.Mocked<LocalStorageService>;
     router = {
-      navigate: jest.fn()
-    } as unknown as jest.Mocked<Router>;
+      navigate: vi.fn()
+    } as unknown as vi.Mocked<Router>;
 
     TestBed.configureTestingModule({
       providers: [
@@ -56,17 +51,12 @@ describe('AuthEffects', () => {
       expect(metadata.login?.dispatch).toEqual(false);
     });
 
-    it('should call setItem on LocalStorageService', () => {
-      scheduler.run((helpers) => {
-        const { cold } = helpers;
-        const loginAction = authLogin();
-        const source = cold('a', { a: loginAction });
+    it('should persist the authenticated flag', () => {
+      effect.login.subscribe();
+      actions$.next(authLogin());
 
-        effect.login.subscribe(() => {
-          expect(localStorageService.setItem).toHaveBeenCalledWith(AUTH_KEY, {
-            isAuthenticated: true
-          });
-        });
+      expect(localStorageService.setItem).toHaveBeenCalledWith(AUTH_KEY, {
+        isAuthenticated: true
       });
     });
   });
@@ -78,19 +68,14 @@ describe('AuthEffects', () => {
       expect(metadata.logout?.dispatch).toEqual(false);
     });
 
-    it('should call setItem on LocalStorageService and navigate to about', () => {
-      scheduler.run((helpers) => {
-        const { cold } = helpers;
-        const logoutAction = authLogout();
-        const source = cold('a', { a: logoutAction });
+    it('should persist the logged-out flag and navigate home', () => {
+      effect.logout.subscribe();
+      actions$.next(authLogout());
 
-        effect.logout.subscribe(() => {
-          expect(localStorageService.setItem).toHaveBeenCalledWith(AUTH_KEY, {
-            isAuthenticated: false
-          });
-          expect(router.navigate).toHaveBeenCalledWith(['']);
-        });
+      expect(localStorageService.setItem).toHaveBeenCalledWith(AUTH_KEY, {
+        isAuthenticated: false
       });
+      expect(router.navigate).toHaveBeenCalledWith(['']);
     });
   });
 });

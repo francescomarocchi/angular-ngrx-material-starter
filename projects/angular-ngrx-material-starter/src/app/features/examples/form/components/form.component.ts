@@ -1,27 +1,36 @@
-import { Component, effect, inject, signal, untracked } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import {
-  FormField,
-  FormRoot,
-  email,
-  form,
-  maxLength,
-  minLength,
-  required,
-  submit
-} from '@angular/forms/signals';
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
-import {
-  AnimationsService,
-  NotificationService
-} from '../../../../core/core.module';
+
+import { AnimationsService } from '../../../../core/animations/animations.service';
+import { NotificationService } from '../../../../core/notifications/notification.service';
 import { State } from '../../examples.state';
 import { actionFormReset, actionFormUpdate } from '../form.actions';
 import { Form } from '../form.model';
 import { selectFormState } from '../form.selectors';
-import { SharedModule } from '../../../../shared/shared.module';
 
 const EMPTY_FORM: Form = {
   autosave: false,
@@ -54,18 +63,36 @@ const TRANSLATION_KEYS = {
   reset: 'anms.examples.form.reset'
 };
 
+type FormControls = {
+  [K in keyof Form]: FormControl<Form[K]>;
+};
+
 @Component({
   selector: 'anms-form',
   templateUrl: './form.component.html',
   styleUrls: ['./form.component.scss'],
-  imports: [SharedModule, FormField, FormRoot]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSlideToggleModule,
+    MatSliderModule,
+    CdkTextareaAutosize
+  ]
 })
 export class FormComponent {
-  private store = inject<Store<State>>(Store);
-  private translate = inject(TranslateService);
-  private notificationService = inject(NotificationService);
+  private readonly store = inject<Store<State>>(Store);
+  private readonly translate = inject(TranslateService);
+  private readonly notificationService = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly fb = inject(FormBuilder);
 
-  animationsService = inject(AnimationsService);
+  readonly animationsService = inject(AnimationsService);
 
   readonly translations = toSignal(
     this.translate.stream(Object.values(TRANSLATION_KEYS)).pipe(
@@ -92,73 +119,96 @@ export class FormComponent {
     { initialValue: TRANSLATION_KEYS }
   );
 
-  private readonly model = signal<Form>({ ...EMPTY_FORM });
-
-  readonly form = form(this.model, (path) => {
-    required(path.username);
-    required(path.password);
-    required(path.email);
-    email(path.email);
-    required(path.description);
-    minLength(path.description, 10);
-    maxLength(path.description, 1000);
-    required(path.birthday);
-    required(path.rating);
+  readonly form: FormGroup<FormControls> = this.fb.group<FormControls>({
+    autosave: new FormControl(false, { nonNullable: true }),
+    username: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required]
+    }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required]
+    }),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email]
+    }),
+    description: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(10),
+        Validators.maxLength(1000)
+      ]
+    }),
+    requestGift: new FormControl(false, { nonNullable: true }),
+    birthday: new FormControl<Date | null>(null, {
+      validators: [Validators.required]
+    }),
+    rating: new FormControl(0, {
+      nonNullable: true,
+      validators: [Validators.required, Validators.min(1)]
+    })
   });
 
   constructor() {
     const savedForm = this.store.selectSignal(selectFormState)().form;
-    this.model.set({
-      ...EMPTY_FORM,
-      ...savedForm,
-      requestGift: savedForm.requestGift,
-      birthday: savedForm.birthday ? new Date(savedForm.birthday) : null
-    });
+    this.form.patchValue(
+      {
+        ...EMPTY_FORM,
+        ...savedForm,
+        birthday: savedForm.birthday ? new Date(savedForm.birthday) : null
+      },
+      { emitEvent: false }
+    );
 
-    let previousValue = this.model();
-    effect(() => {
-      const value = this.model();
-      if (value !== previousValue) {
-        previousValue = value;
-        if (value.autosave) {
-          untracked(() => this.update(value));
+    this.form.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (this.form.controls.autosave.value) {
+          this.update(this.form.getRawValue());
         }
-      }
-    });
+      });
   }
 
-  update(form: Form) {
+  isInvalid(controlName: keyof FormControls): boolean {
+    const control = this.form.controls[controlName];
+    return control.invalid && (control.dirty || control.touched);
+  }
+
+  hasError(controlName: keyof FormControls, error: string): boolean {
+    const control = this.form.controls[controlName];
+    return control.hasError(error);
+  }
+
+  update(form: Form): void {
     this.store.dispatch(actionFormUpdate({ form }));
   }
 
-  save() {
-    this.update(this.model());
+  save(): void {
+    this.update(this.form.getRawValue());
   }
 
-  submit() {
-    return submit(this.form, {
-      action: async () => {
-        this.save();
-        this.notificationService.info(
-          (this.model().requestGift
-            ? this.translate.instant('anms.examples.form.text4')
-            : this.translate.instant('anms.examples.form.text5')) +
-            ' : ' +
-            this.translate.instant('anms.examples.form.text6')
-        );
-      },
-      ignoreValidators: 'none',
-      onInvalid(field) {
-        const errors = field().errorSummary();
-        if (errors.length > 0) {
-          errors[0].fieldTree().focusBoundControl();
-        }
-      }
-    });
+  submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.save();
+    const message = this.form.controls.requestGift.value
+      ? 'anms.examples.form.text4'
+      : 'anms.examples.form.text5';
+
+    this.notificationService.info(
+      `${this.translate.instant(message)} : ${this.translate.instant(
+        'anms.examples.form.text6'
+      )}`
+    );
   }
 
-  reset() {
-    this.form().reset({ ...EMPTY_FORM });
+  reset(): void {
+    this.form.reset({ ...EMPTY_FORM }, { emitEvent: false });
     this.store.dispatch(actionFormReset());
   }
 }

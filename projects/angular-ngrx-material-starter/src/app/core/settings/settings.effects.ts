@@ -1,26 +1,18 @@
-import { ActivationEnd, Router } from '@angular/router';
-import { inject, Service } from '@angular/core';
+import { DestroyRef, Service, inject } from '@angular/core';
 import { OverlayContainer } from '@angular/cdk/overlay';
 import { select, Store } from '@ngrx/store';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
-import { combineLatest, merge, of } from 'rxjs';
-import {
-  distinctUntilChanged,
-  filter,
-  tap,
-  withLatestFrom
-} from 'rxjs/operators';
+import { merge, of } from 'rxjs';
+import { distinctUntilChanged, tap, withLatestFrom } from 'rxjs/operators';
 
 import { selectSettingsState } from '../core.state';
 import { LocalStorageService } from '../local-storage/local-storage.service';
 import { AnimationsService } from '../animations/animations.service';
-import { TitleService } from '../title/title.service';
 
 import {
   actionSettingsChangeAnimationsElements,
   actionSettingsChangeAnimationsPage,
-  actionSettingsChangeAnimationsPageDisabled,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
   actionSettingsChangeLanguage,
@@ -41,24 +33,30 @@ const INIT = of('anms-init-effect-trigger');
 
 @Service({ autoProvided: false })
 export class SettingsEffects {
-  private actions$ = inject(Actions);
-  private store = inject<Store<State>>(Store);
-  private router = inject(Router);
-  private overlayContainer = inject(OverlayContainer);
-  private localStorageService = inject(LocalStorageService);
-  private titleService = inject(TitleService);
-  private animationsService = inject(AnimationsService);
-  private translateService = inject(TranslateService);
+  private readonly actions$ = inject(Actions);
+  private readonly store = inject<Store<State>>(Store);
+  private readonly overlayContainer = inject(OverlayContainer);
+  private readonly localStorageService = inject(LocalStorageService);
+  private readonly animationsService = inject(AnimationsService);
+  private readonly translateService = inject(TranslateService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  hour = 0;
+  private hour = -1;
 
-  changeHour = setInterval(() => {
+  private readonly hourTimer = setInterval(() => this.syncHour(), 60_000);
+
+  constructor() {
+    this.syncHour();
+    this.destroyRef.onDestroy(() => clearInterval(this.hourTimer));
+  }
+
+  private syncHour(): void {
     const hour = new Date().getHours();
     if (hour !== this.hour) {
       this.hour = hour;
       this.store.dispatch(actionSettingsChangeHour({ hour }));
     }
-  }, 60_000);
+  }
 
   persistSettings = createEffect(
     () =>
@@ -66,14 +64,13 @@ export class SettingsEffects {
         ofType(
           actionSettingsChangeAnimationsElements,
           actionSettingsChangeAnimationsPage,
-          actionSettingsChangeAnimationsPageDisabled,
           actionSettingsChangeAutoNightMode,
           actionSettingsChangeLanguage,
           actionSettingsChangeStickyHeader,
           actionSettingsChangeTheme
         ),
         withLatestFrom(this.store.pipe(select(selectSettingsState))),
-        tap(([action, settings]) =>
+        tap(([, settings]) =>
           this.localStorageService.setItem(SETTINGS_KEY, settings)
         )
       ),
@@ -92,12 +89,10 @@ export class SettingsEffects {
         )
       ).pipe(
         withLatestFrom(
-          combineLatest([
-            this.store.pipe(select(selectPageAnimations)),
-            this.store.pipe(select(selectElementsAnimations))
-          ])
+          this.store.select(selectPageAnimations),
+          this.store.select(selectElementsAnimations)
         ),
-        tap(([action, [pageAnimations, elementsAnimations]]) =>
+        tap(([, pageAnimations, elementsAnimations]) =>
           this.animationsService.updateRouteAnimationType(
             pageAnimations,
             elementsAnimations
@@ -111,7 +106,7 @@ export class SettingsEffects {
     () =>
       merge(INIT, this.actions$.pipe(ofType(actionSettingsChangeTheme))).pipe(
         withLatestFrom(this.store.pipe(select(selectEffectiveTheme))),
-        tap(([action, effectiveTheme]) => {
+        tap(([, effectiveTheme]) => {
           const classList =
             this.overlayContainer.getContainerElement().classList;
           const toRemove = Array.from(classList).filter((item: string) =>
@@ -132,24 +127,6 @@ export class SettingsEffects {
         select(selectSettingsLanguage),
         distinctUntilChanged(),
         tap((language) => this.translateService.use(language))
-      ),
-    { dispatch: false }
-  );
-
-  setTitle = createEffect(
-    () =>
-      merge(
-        this.actions$.pipe(ofType(actionSettingsChangeLanguage)),
-        this.router.events.pipe(
-          filter((event) => event instanceof ActivationEnd)
-        )
-      ).pipe(
-        tap(() => {
-          this.titleService.setTitle(
-            this.router.routerState.snapshot.root,
-            this.translateService
-          );
-        })
       ),
     { dispatch: false }
   );

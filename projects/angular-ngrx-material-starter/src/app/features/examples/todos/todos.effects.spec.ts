@@ -4,7 +4,7 @@ import { Actions, getEffectsMetadata } from '@ngrx/effects';
 import { EMPTY, of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { State } from '../examples.state';
 import { actionTodosToggle } from './todos.actions';
@@ -19,17 +19,17 @@ const scheduler = new TestScheduler((actual, expected) =>
 );
 
 describe('TodosEffects', () => {
-  let localStorage: jest.Mocked<LocalStorageService>;
-  let store: jest.Mocked<Store<State>>;
+  let localStorage: vi.Mocked<LocalStorageService>;
+  let store: vi.Mocked<Store<State>>;
   let effect: TodosEffects;
 
   beforeEach(() => {
     localStorage = {
-      setItem: jest.fn()
-    } as unknown as jest.Mocked<LocalStorageService>;
+      setItem: vi.fn()
+    } as unknown as vi.Mocked<LocalStorageService>;
     store = {
-      pipe: jest.fn()
-    } as unknown as jest.Mocked<Store<State>>;
+      pipe: vi.fn()
+    } as unknown as vi.Mocked<Store<State>>;
 
     TestBed.configureTestingModule({
       providers: [

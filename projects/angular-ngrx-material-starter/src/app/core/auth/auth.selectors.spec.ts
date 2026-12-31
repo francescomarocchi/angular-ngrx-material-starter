@@ -17,7 +17,6 @@ function createAuthState() {
     auth: {
       isAuthenticated: false
     },
-    settings: {} as any,
-    router: {} as any
+    settings: {} as any
   };
 }

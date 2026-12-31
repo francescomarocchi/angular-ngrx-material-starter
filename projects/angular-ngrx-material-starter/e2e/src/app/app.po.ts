@@ -13,6 +13,8 @@ export class AppPage {
 
   async getAllMenus() {
     const menuElements = await this.page.$$('mat-toolbar button.nav-button');
-    return Promise.all(menuElements.map((elm) => elm.textContent()));
+    return Promise.all(
+      menuElements.map((elm) => elm.textContent().then((text) => text?.trim()))
+    );
   }
 }

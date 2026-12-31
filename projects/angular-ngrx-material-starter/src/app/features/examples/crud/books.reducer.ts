@@ -13,9 +13,9 @@ export const bookAdapter: EntityAdapter<Book> = createEntityAdapter<Book>({
 });
 
 export const initialState: BookState = bookAdapter.getInitialState({
-  ids: ['first'],
+  ids: ['123'],
   entities: {
-    first: {
+    '123': {
       id: '123',
       title: 'Reactive Programming with Angular and ngrx',
       author: 'Oren Farhi',

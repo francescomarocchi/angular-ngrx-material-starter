@@ -1,17 +1,16 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
-import { provideTranslateService, TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
+import { selectIsAuthenticated } from '../core/auth/auth.selectors';
 import {
   selectEffectiveTheme,
-  selectIsAuthenticated,
   selectSettingsLanguage,
   selectSettingsStickyHeader
-} from '../core/core.module';
-
-import { provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+} from '../core/settings/settings.selectors';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -19,11 +18,11 @@ describe('AppComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule],
       providers: [
         provideRouter([]),
         provideMockStore(),
         provideTranslateService(),
+        provideNoopAnimations(),
         provideZonelessChangeDetection()
       ]
     }).compileComponents();
@@ -37,7 +36,7 @@ describe('AppComponent', () => {
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
+    const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 });

@@ -1,9 +1,5 @@
-import {
-  enableProdMode,
-  importProvidersFrom,
-  provideZonelessChangeDetection
-} from '@angular/core';
-import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
 import {
   PreloadAllModules,
   provideRouter,
@@ -14,24 +10,18 @@ import {
 import { provideEffects } from '@ngrx/effects';
 import { provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
-import { routes } from './app/app-routing.routes';
-import { AppComponent } from './app/app/app.component';
-import { AuthEffects } from './app/core/auth/auth.effects';
-import { CoreModule } from './app/core/core.module';
-import { metaReducers, reducers } from './app/core/core.state';
-import { GoogleAnalyticsEffects } from './app/core/google-analytics/google-analytics.effects';
-import { CustomSerializer } from './app/core/router/custom-serializer';
-import { SettingsEffects } from './app/core/settings/settings.effects';
-import { environment } from './environments/environment';
 
-if (environment.production) {
-  enableProdMode();
-}
+import { AppComponent } from './app/app/app.component';
+import { routes } from './app/app-routing.routes';
+import { AuthEffects } from './app/core/auth/auth.effects';
+import { provideCore } from './app/core/core.providers';
+import { metaReducers, reducers } from './app/core/core.state';
+import { SettingsEffects } from './app/core/settings/settings.effects';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    importProvidersFrom(BrowserModule),
-    importProvidersFrom(CoreModule),
+    provideZonelessChangeDetection(),
+    provideCore(),
     provideRouter(
       routes,
       withInMemoryScrolling({
@@ -40,13 +30,8 @@ bootstrapApplication(AppComponent, {
       withPreloading(PreloadAllModules),
       withViewTransitions()
     ),
-    provideStore(reducers, {
-      metaReducers
-    }),
-    provideRouterStore({
-      serializer: CustomSerializer
-    }),
-    provideEffects([AuthEffects, SettingsEffects, GoogleAnalyticsEffects]),
-    provideZonelessChangeDetection()
+    provideStore(reducers, { metaReducers }),
+    provideRouterStore(),
+    provideEffects([AuthEffects, SettingsEffects])
   ]
-}).catch(console.error);
+}).catch((error) => console.error(error));

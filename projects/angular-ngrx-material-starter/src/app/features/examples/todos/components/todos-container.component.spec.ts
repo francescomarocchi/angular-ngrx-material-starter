@@ -1,3 +1,4 @@
+import type { MockInstance } from 'vitest';
 import { By } from '@angular/platform-browser';
 import { HarnessLoader } from '@angular/cdk/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -9,10 +10,8 @@ import { MemoizedSelector } from '@ngrx/store';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { SharedModule } from '../../../../shared/shared.module';
-
 import * as todoActions from '../todos.actions';
-import { Todo, TodosFilter } from '../todos.model';
+import { Todo } from '../todos.model';
 import { TodosContainerComponent } from './todos-container.component';
 import {
   selectRemoveDoneTodosDisabled,
@@ -25,9 +24,8 @@ describe('TodosComponent', () => {
   let store: MockStore;
   let component: TodosContainerComponent;
   let fixture: ComponentFixture<TodosContainerComponent>;
-  let dispatchSpy: jest.SpyInstance;
+  let dispatchSpy: MockInstance;
   let mockSelectTodos: MemoizedSelector<any, Todo[]>;
-  let mockSelectTodosFilter: MemoizedSelector<any, TodosFilter>;
   let mockSelectRemoveDoneTodosDisabled: MemoizedSelector<any, boolean>;
   let loader: HarnessLoader;
 
@@ -63,7 +61,7 @@ describe('TodosComponent', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule, TodosContainerComponent],
+      imports: [NoopAnimationsModule, TodosContainerComponent],
       providers: [
         provideMockStore(),
         provideZonelessChangeDetection(),
@@ -73,7 +71,7 @@ describe('TodosComponent', () => {
 
     store = TestBed.inject(MockStore);
     mockSelectTodos = store.overrideSelector(selectTodos, []);
-    mockSelectTodosFilter = store.overrideSelector(selectTodosFilter, 'ACTIVE');
+    store.overrideSelector(selectTodosFilter, 'ACTIVE');
     mockSelectRemoveDoneTodosDisabled = store.overrideSelector(
       selectRemoveDoneTodosDisabled,
       true
@@ -83,7 +81,7 @@ describe('TodosComponent', () => {
     fixture.detectChanges();
     loader = TestbedHarnessEnvironment.loader(fixture);
 
-    dispatchSpy = jest.spyOn(store, 'dispatch');
+    dispatchSpy = vi.spyOn(store, 'dispatch');
   });
 
   it('should be created with 0 todos', () => {
@@ -125,14 +123,14 @@ describe('TodosComponent', () => {
     fixture.detectChanges();
     dispatchSpy.mockClear();
 
-    const keyUpEvent = new KeyboardEvent('keyup', {
+    const inputEvent = new Event('input', {
       bubbles: true,
       cancelable: true,
       shiftKey: false
     });
 
     getTodoInput().nativeElement.value = 'hello world';
-    getTodoInput().nativeElement.dispatchEvent(keyUpEvent);
+    getTodoInput().nativeElement.dispatchEvent(inputEvent);
     fixture.detectChanges();
 
     const addTodoButton = await getAddTodoButton();
@@ -186,14 +184,14 @@ describe('TodosComponent', () => {
   it('should disable add new todo button if input length is less than 4', async () => {
     fixture.detectChanges();
 
-    const keyUpEvent = new KeyboardEvent('keyup', {
+    const inputEvent = new Event('input', {
       bubbles: true,
       cancelable: true,
       shiftKey: false
     });
 
     getTodoInput().nativeElement.value = 'add';
-    getTodoInput().nativeElement.dispatchEvent(keyUpEvent);
+    getTodoInput().nativeElement.dispatchEvent(inputEvent);
     fixture.detectChanges();
     const addTodoButton = await getAddTodoButton();
     let addTodoButtonIsDisabled = await addTodoButton.isDisabled();
@@ -201,7 +199,7 @@ describe('TodosComponent', () => {
     expect(addTodoButtonIsDisabled).toBe(true);
 
     getTodoInput().nativeElement.value = 'long enough';
-    getTodoInput().nativeElement.dispatchEvent(keyUpEvent);
+    getTodoInput().nativeElement.dispatchEvent(inputEvent);
     fixture.detectChanges();
 
     addTodoButtonIsDisabled = await addTodoButton.isDisabled();
@@ -211,14 +209,14 @@ describe('TodosComponent', () => {
   it('should clear new todo input value on ESC key press', () => {
     fixture.detectChanges();
 
-    const keyUpEvent = new KeyboardEvent('keyup', {
+    const inputEvent = new Event('input', {
       bubbles: true,
       cancelable: true,
       shiftKey: false
     });
 
     getTodoInput().nativeElement.value = 'hello world';
-    getTodoInput().nativeElement.dispatchEvent(keyUpEvent);
+    getTodoInput().nativeElement.dispatchEvent(inputEvent);
     fixture.detectChanges();
 
     const escKeypUp = new KeyboardEvent('keyup', {

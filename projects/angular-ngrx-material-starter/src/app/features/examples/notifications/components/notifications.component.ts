@@ -1,38 +1,38 @@
-import { Component, inject } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { TranslatePipe } from '@ngx-translate/core';
-import {
-  AnimationsService,
-  NotificationService
-} from '../../../../core/core.module';
+
+import { AnimationsService } from '../../../../core/animations/animations.service';
+import { NotificationService } from '../../../../core/notifications/notification.service';
 
 @Component({
   selector: 'anms-notifications',
   templateUrl: './notifications.component.html',
   styleUrls: ['./notifications.component.scss'],
-  imports: [TranslatePipe]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatButtonModule, TranslatePipe]
 })
 export class NotificationsComponent {
   private readonly notificationService = inject(NotificationService);
-  animationsService = inject(AnimationsService);
+  readonly animationsService = inject(AnimationsService);
 
-  default() {
+  default(): void {
     this.notificationService.default('Default message');
   }
 
-  info() {
+  info(): void {
     this.notificationService.info('Info message');
   }
 
-  success() {
+  success(): void {
     this.notificationService.success('Success message');
   }
 
-  warn() {
+  warn(): void {
     this.notificationService.warn('Warning message');
   }
 
-  error() {
+  error(): void {
     this.notificationService.error('Error message');
   }
 }

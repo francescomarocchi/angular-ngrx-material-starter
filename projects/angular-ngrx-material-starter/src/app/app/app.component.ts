@@ -14,33 +14,31 @@ import { MatSelectChange, MatSelectModule } from '@angular/material/select';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterModule } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { select, Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { Store, select } from '@ngrx/store';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Observable, map } from 'rxjs';
+
 import { environment as env } from '../../environments/environment';
+import { authLogin, authLogout } from '../core/auth/auth.actions';
+import { selectIsAuthenticated } from '../core/auth/auth.selectors';
+import { AppState } from '../core/core.state';
+import { LocalStorageService } from '../core/local-storage/local-storage.service';
+import { ViewTransitionScopeDirective } from '../core/router/transition-scope.directive';
+import { actionSettingsChangeLanguage } from '../core/settings/settings.actions';
+import { LANGUAGES, RTL_LANGUAGES } from '../core/settings/settings.model';
 import {
-  AppState,
-  authLogin,
-  authLogout,
-  LocalStorageService,
   selectEffectiveTheme,
-  selectIsAuthenticated,
   selectSettingsLanguage,
   selectSettingsStickyHeader
-} from '../core/core.module';
-import { ViewTransitionScopeDirective } from '../core/router/transition-scope.directive';
-import {
-  actionSettingsChangeAnimationsPageDisabled,
-  actionSettingsChangeLanguage
-} from '../core/settings/settings.actions';
-import { TranslatePipe } from '@ngx-translate/core';
+} from '../core/settings/settings.selectors';
 
 @Component({
   selector: 'anms-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     FormsModule,
@@ -51,7 +49,6 @@ import { TranslatePipe } from '@ngx-translate/core';
     MatMenuModule,
     MatIconModule,
     MatSelectModule,
-    MatTooltipModule,
     MatSnackBarModule,
     MatButtonModule,
     FontAwesomeModule,
@@ -60,68 +57,55 @@ import { TranslatePipe } from '@ngx-translate/core';
   ]
 })
 export class AppComponent implements OnInit {
-  isProd = env.production;
-  envName = env.envName;
-  version = env.versions.app;
-  year = new Date().getFullYear();
-  logo = 'assets/logo.png';
-  languages = ['en', 'de', 'sk', 'fr', 'es', 'pt-br', 'zh-cn', 'he', 'ar'];
-  navigation = [
+  readonly isProd = env.production;
+  readonly envName = env.envName;
+  readonly version = env.versions.app;
+  readonly year = new Date().getFullYear();
+  readonly logo = 'assets/logo.png';
+  readonly languages = LANGUAGES;
+  readonly navigation = [
     { link: 'about', label: 'anms.menu.about' },
     { link: 'feature-list', label: 'anms.menu.features' },
     { link: 'examples', label: 'anms.menu.examples' }
   ];
-  navigationSideMenu = [
+  readonly navigationSideMenu = [
     ...this.navigation,
     { link: 'settings', label: 'anms.menu.settings' }
   ];
 
-  isAuthenticated$: Observable<boolean> | undefined;
-  stickyHeader$: Observable<boolean> | undefined;
-  language$: Observable<string> | undefined;
-  theme$: Observable<string> | undefined;
+  readonly isAuthenticated$: Observable<boolean>;
+  readonly isRtl$: Observable<boolean>;
+  readonly stickyHeader$: Observable<boolean>;
+  readonly language$: Observable<string>;
+  readonly theme$: Observable<string>;
 
-  private store = inject<Store<AppState>>(Store);
-  private storageService = inject(LocalStorageService);
+  private readonly store = inject<Store<AppState>>(Store);
+  private readonly storageService = inject(LocalStorageService);
 
-  static isIeOrEdgeOrSafari() {
-    const userAgent = navigator.userAgent;
-    const isIE11 =
-      userAgent.includes('Trident/7.0') && userAgent.includes('rv:11.0');
-    const isEdgeLegacy =
-      userAgent.includes('Edge/') && !userAgent.includes('Edg/');
-    const isSafari =
-      userAgent.includes('Safari') && !userAgent.includes('Chrome');
-
-    return isIE11 || isEdgeLegacy || isSafari;
-  }
-
-  ngOnInit(): void {
-    this.storageService.testLocalStorage();
-    if (AppComponent.isIeOrEdgeOrSafari()) {
-      this.store.dispatch(() =>
-        actionSettingsChangeAnimationsPageDisabled({
-          pageAnimationsDisabled: true
-        })
-      );
-    }
-
+  constructor() {
     this.isAuthenticated$ = this.store.pipe(select(selectIsAuthenticated));
     this.stickyHeader$ = this.store.pipe(select(selectSettingsStickyHeader));
     this.language$ = this.store.pipe(select(selectSettingsLanguage));
     this.theme$ = this.store.pipe(select(selectEffectiveTheme));
+    this.isRtl$ = this.language$.pipe(
+      map((language) => (RTL_LANGUAGES as readonly string[]).includes(language))
+    );
   }
 
-  onLoginClick() {
-    this.store.dispatch(() => authLogin());
+  ngOnInit(): void {
+    this.storageService.testLocalStorage();
   }
 
-  onLogoutClick() {
-    this.store.dispatch(() => authLogout());
+  onLoginClick(): void {
+    this.store.dispatch(authLogin());
   }
 
-  onLanguageSelect(event: MatSelectChange) {
-    this.store.dispatch(() =>
+  onLogoutClick(): void {
+    this.store.dispatch(authLogout());
+  }
+
+  onLanguageSelect(event: MatSelectChange): void {
+    this.store.dispatch(
       actionSettingsChangeLanguage({ language: event.value })
     );
   }

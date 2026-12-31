@@ -3,7 +3,7 @@ import { select, Store } from '@ngrx/store';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap, withLatestFrom } from 'rxjs/operators';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { State } from '../examples.state';
 import { actionBooksDeleteOne, actionBooksUpsertOne } from './books.actions';
@@ -22,7 +22,7 @@ export class BooksEffects {
       this.actions$.pipe(
         ofType(actionBooksUpsertOne, actionBooksDeleteOne),
         withLatestFrom(this.store.pipe(select(selectBooks))),
-        tap(([actions, booksState]) =>
+        tap(([, booksState]) =>
           this.localStorageService.setItem(BOOKS_KEY, booksState)
         )
       ),

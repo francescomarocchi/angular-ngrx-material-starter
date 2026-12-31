@@ -2,8 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { NotificationService } from '../../../../core/core.module';
-import { SharedModule } from '../../../../shared/shared.module';
+import { NotificationService } from '../../../../core/notifications/notification.service';
 
 import { provideZonelessChangeDetection } from '@angular/core';
 import { NotificationsComponent } from './notifications.component';
@@ -14,7 +13,7 @@ describe('NotificationsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule, NotificationsComponent],
+      imports: [NoopAnimationsModule, NotificationsComponent],
       providers: [
         NotificationService,
         provideZonelessChangeDetection(),

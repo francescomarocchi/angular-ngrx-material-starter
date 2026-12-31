@@ -22,8 +22,6 @@
   as *;
 @use './app/features/examples/todos/components/todos-container.component.scss-theme'
   as *;
-@use './app/features/examples/stock-market/components/stock-market-container.component.scss-theme'
-  as *;
 @use './app/features/examples/theming/parent/parent.component.scss-theme' as *;
 @use './app/features/examples/theming/child/child.component.scss-theme' as *;
 @use './app/features/examples/examples/examples.component.scss-theme' as *;
@@ -40,7 +38,6 @@
   @include anms-big-input-component-theme($theme);
   @include anms-notifications-component-theme($theme);
   @include anms-todos-container-component-theme($theme);
-  @include anms-stock-market-container-component-theme($theme);
   @include anms-parent-component-theme($theme);
   @include anms-child-component-theme($theme);
   @include anms-examples-component-theme($theme);

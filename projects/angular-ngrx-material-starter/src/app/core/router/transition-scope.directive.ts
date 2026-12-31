@@ -1,5 +1,4 @@
 import {
-  ContentChild,
   Directive,
   ElementRef,
   inject,
@@ -7,8 +6,7 @@ import {
   OnDestroy,
   Renderer2
 } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { AnimationsService } from '../core.module';
+import { AnimationsService } from '../animations/animations.service';
 
 @Directive({
   selector: '[anmsViewTransitionScope]',
@@ -18,8 +16,6 @@ export class ViewTransitionScopeDirective implements OnDestroy {
   private static readonly transitionNameProperty = 'view-transition-name';
 
   @Input('anmsViewTransitionScope') scopeName!: string;
-
-  @ContentChild(RouterOutlet) outlet?: RouterOutlet;
 
   private el = inject(ElementRef<HTMLElement>);
   private renderer = inject(Renderer2);
@@ -49,7 +45,7 @@ export class ViewTransitionScopeDirective implements OnDestroy {
       .then(() => {
         this.removeViewTransitionName();
       })
-      .catch((error) => {
+      .catch(() => {
         this.removeViewTransitionName();
       });
   }

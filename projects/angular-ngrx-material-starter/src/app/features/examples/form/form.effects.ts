@@ -1,8 +1,8 @@
-import { Injectable, Service, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap } from 'rxjs/operators';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { actionFormUpdate } from './form.actions';
 

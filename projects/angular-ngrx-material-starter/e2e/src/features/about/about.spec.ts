@@ -9,18 +9,18 @@ test.describe('About Page', () => {
     await page.navigateTo();
   });
 
-  test('should display the correct paragraph text', async () => {
+  test('should display the starter title', async () => {
     const text = await page.getParagraphText();
-    expect(text).toBe('Expected Paragraph Text');
+    expect(text?.trim()).toBe('Angular NgRx Material Starter');
   });
 
   test('should have a "Getting Started" section', async () => {
     const gettingStarted = await page.getGettingStarted();
-    expect(gettingStarted).not.toBeNull();
+    await expect(gettingStarted).toBeVisible();
   });
 
   test('should have action buttons', async () => {
     const actionButton = await page.getActionButton(0);
-    expect(actionButton).not.toBeNull();
+    await expect(actionButton).toBeVisible();
   });
 });

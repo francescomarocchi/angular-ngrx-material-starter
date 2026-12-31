@@ -6,7 +6,6 @@ import {
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SharedModule } from '../../shared.module';
 import { BigInputComponent } from './big-input.component';
 
 @Component({
@@ -21,12 +20,12 @@ import { BigInputComponent } from './big-input.component';
     >
     </anms-big-input>
   `,
-  imports: [SharedModule]
+  imports: [BigInputComponent]
 })
 class HostComponent {
   newValue = '';
 
-  onKeyEvent(eventData: any) {}
+  onKeyEvent(_eventData: any) {}
 }
 
 describe('BigInputComponent', () => {
@@ -37,12 +36,12 @@ describe('BigInputComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule, HostComponent],
+      imports: [NoopAnimationsModule, HostComponent],
       providers: [provideZonelessChangeDetection()]
     });
     fixture = TestBed.createComponent(HostComponent);
     component = fixture.componentInstance;
-    jest.spyOn(component, 'onKeyEvent');
+    vi.spyOn(component, 'onKeyEvent');
     bigInputDebugElement = fixture.debugElement.childNodes[0] as DebugElement;
     inputNativeElement = fixture.nativeElement.querySelector('input');
   });

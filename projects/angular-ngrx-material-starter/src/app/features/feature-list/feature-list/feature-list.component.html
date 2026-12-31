@@ -2,34 +2,54 @@
 <div class="container">
   <div class="row">
     <div class="col-md-12">
-      <h1 rtl class="main-heading">{{ 'anms.features.title' | translate }}</h1>
+      <h1 class="main-heading">{{ 'anms.features.title' | translate }}</h1>
     </div>
   </div>
   <div class="row align-items-end">
-    @for (feature of features; track feature; let i=$index) {
-      <div class="col-md-6 col-lg-4" [animate.enter]="stagger" [ngStyle]="{ '--index': i }">
+    @for (feature of features; track feature.name; let i = $index) {
+      <div
+        class="col-md-6 col-lg-4"
+        [animate.enter]="stagger"
+        [ngStyle]="{ '--index': i }"
+      >
         <mat-card>
           <mat-card-title>
             @if (feature.version) {
               <code>{{ feature.version }}</code>
-            }{{ feature.name | translate }}
+            }
+            {{ feature.name | translate }}
           </mat-card-title>
-          <mat-card-subtitle rtl>
+          <mat-card-subtitle>
             {{ feature.description | translate }}
           </mat-card-subtitle>
           <mat-card-actions>
             @if (feature.github) {
-              <a mat-button [href]="feature.github" rel="noopener noreferrer" target="_blank">
-                <fa-icon [icon]="['fab','github']" />
+              <a
+                mat-button
+                [href]="feature.github"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <fa-icon [icon]="['fab', 'github']" />
               </a>
             }
-            <a mat-button [href]="feature.documentation" rel="noopener noreferrer" target="_blank">
+            <a
+              mat-button
+              [href]="feature.documentation"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
               <fa-icon icon="book" />
               {{ 'anms.features.documentation' | translate }}
             </a>
             @if (feature.medium) {
-              <a mat-button [href]="feature.medium" rel="noopener noreferrer" target="_blank">
-                <fa-icon [icon]="['fab','medium-m']" />
+              <a
+                mat-button
+                [href]="feature.medium"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <fa-icon [icon]="['fab', 'medium-m']" />
                 {{ 'anms.features.guide' | translate }}
               </a>
             }

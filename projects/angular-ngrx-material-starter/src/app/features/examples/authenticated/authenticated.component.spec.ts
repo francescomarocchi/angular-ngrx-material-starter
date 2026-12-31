@@ -2,8 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { SharedModule } from '../../../shared/shared.module';
-
 import { provideZonelessChangeDetection } from '@angular/core';
 import { AuthenticatedComponent } from './authenticated.component';
 
@@ -13,7 +11,7 @@ describe('AuthenticatedComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule, AuthenticatedComponent],
+      imports: [NoopAnimationsModule, AuthenticatedComponent],
       providers: [provideZonelessChangeDetection(), provideTranslateService()]
     }).compileComponents();
   });

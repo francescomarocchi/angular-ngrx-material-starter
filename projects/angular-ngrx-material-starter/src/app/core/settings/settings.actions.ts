@@ -26,11 +26,6 @@ export const actionSettingsChangeAnimationsPage = createAction(
   props<{ pageAnimations: boolean }>()
 );
 
-export const actionSettingsChangeAnimationsPageDisabled = createAction(
-  '[Settings] Change Animations Page Disabled',
-  props<{ pageAnimationsDisabled: boolean }>()
-);
-
 export const actionSettingsChangeAnimationsElements = createAction(
   '[Settings] Change Animations Elements',
   props<{ elementsAnimations: boolean }>()

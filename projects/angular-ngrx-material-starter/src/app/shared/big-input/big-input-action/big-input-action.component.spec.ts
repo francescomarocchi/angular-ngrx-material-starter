@@ -3,12 +3,12 @@ import { By } from '@angular/platform-browser';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SharedModule } from '../../shared.module';
+import { BigInputActionComponent } from './big-input-action.component';
 
 @Component({
   selector: 'anms-host-for-test',
   template: '',
-  imports: [SharedModule]
+  imports: [BigInputActionComponent]
 })
 class HostComponent {
   actionHandler = () => {};
@@ -35,7 +35,7 @@ describe('BigInputActionComponent', () => {
 
   beforeEach(() =>
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule],
+      imports: [NoopAnimationsModule],
       providers: [provideZonelessChangeDetection()]
     })
   );
@@ -82,7 +82,7 @@ describe('BigInputActionComponent', () => {
     const template =
       '<anms-big-input-action (action)="actionHandler()"></anms-big-input-action>';
     fixture = createHostComponent(template);
-    jest.spyOn(component, 'actionHandler').mockImplementation();
+    vi.spyOn(component, 'actionHandler').mockImplementation();
     getButton().triggerEventHandler('click', {});
     expect(component.actionHandler).toHaveBeenCalled();
   });

@@ -20,6 +20,6 @@ test.describe('Todos Page', () => {
     await results.nth(3).waitFor();
 
     expect(await results.count()).toBe(4);
-    expect(await results.nth(0).textContent()).toBe('Run e2e tests!');
+    expect((await results.nth(0).textContent())?.trim()).toBe('Run e2e tests!');
   });
 });

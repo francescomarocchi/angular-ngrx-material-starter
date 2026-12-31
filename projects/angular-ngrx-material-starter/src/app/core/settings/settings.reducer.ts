@@ -2,7 +2,6 @@ import { SettingsState, NIGHT_MODE_THEME } from './settings.model';
 import {
   actionSettingsChangeAnimationsElements,
   actionSettingsChangeAnimationsPage,
-  actionSettingsChangeAnimationsPageDisabled,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
   actionSettingsChangeLanguage,
@@ -18,7 +17,6 @@ export const initialState: SettingsState = {
   nightTheme: NIGHT_MODE_THEME,
   stickyHeader: true,
   pageAnimations: true,
-  pageAnimationsDisabled: false,
   elementsAnimations: true,
   hour: 0
 };
@@ -34,14 +32,6 @@ const reducer = createReducer(
     actionSettingsChangeAnimationsElements,
     actionSettingsChangeHour,
     (state, action) => ({ ...state, ...action })
-  ),
-  on(
-    actionSettingsChangeAnimationsPageDisabled,
-    (state, { pageAnimationsDisabled }) => ({
-      ...state,
-      pageAnimationsDisabled,
-      pageAnimations: false
-    })
   )
 );
 

@@ -2,7 +2,7 @@ import { Store } from '@ngrx/store';
 import { EMPTY, of } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { BookState } from './books.model';
 import { Actions, getEffectsMetadata } from '@ngrx/effects';
@@ -10,7 +10,6 @@ import { BOOKS_KEY, BooksEffects } from './books.effects';
 import { actionBooksDeleteOne, actionBooksUpsertOne } from './books.actions';
 import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
-import { provideMockActions } from '@ngrx/effects/testing';
 
 const scheduler = new TestScheduler((actual, expected) =>
   expect(actual).toEqual(expected)
@@ -34,7 +33,7 @@ describe('BooksEffects', () => {
     let store: Store<any>;
 
     beforeEach(() => {
-      localStorage = { setItem: jest.fn() } as any;
+      localStorage = { setItem: vi.fn() } as any;
       store = of({
         examples: {
           books: booksState

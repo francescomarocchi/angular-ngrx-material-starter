@@ -3,7 +3,6 @@ import { initialState, settingsReducer } from './settings.reducer';
 import {
   actionSettingsChangeAnimationsElements,
   actionSettingsChangeAnimationsPage,
-  actionSettingsChangeAnimationsPageDisabled,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
   actionSettingsChangeLanguage,
@@ -35,15 +34,6 @@ describe('SettingsReducer', () => {
       pageAnimations: false
     });
     const state = settingsReducer(undefined, action);
-    expect(state.pageAnimations).toEqual(false);
-  });
-
-  it('should update pageAnimationsDisabled and pageAnimations', () => {
-    const action = actionSettingsChangeAnimationsPageDisabled({
-      pageAnimationsDisabled: true
-    });
-    const state = settingsReducer(undefined, action);
-    expect(state.pageAnimationsDisabled).toEqual(true);
     expect(state.pageAnimations).toEqual(false);
   });
 

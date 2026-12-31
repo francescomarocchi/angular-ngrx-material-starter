@@ -1,8 +1,13 @@
 * {
   &:active,
   :focus {
-    outline: none !important;
+    outline: none;
   }
+}
+
+*:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 code {

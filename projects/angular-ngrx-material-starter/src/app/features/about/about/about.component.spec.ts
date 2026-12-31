@@ -1,10 +1,9 @@
+import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
-import { SharedModule } from '../../../shared/shared.module';
-
-import { provideZonelessChangeDetection } from '@angular/core';
 import { AboutComponent } from './about.component';
 
 describe('AboutComponent', () => {
@@ -13,8 +12,13 @@ describe('AboutComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, NoopAnimationsModule, AboutComponent],
-      providers: [provideZonelessChangeDetection(), provideTranslateService()]
+      imports: [AboutComponent],
+      providers: [
+        provideRouter([]),
+        provideNoopAnimations(),
+        provideZonelessChangeDetection(),
+        provideTranslateService()
+      ]
     }).compileComponents();
   });
 

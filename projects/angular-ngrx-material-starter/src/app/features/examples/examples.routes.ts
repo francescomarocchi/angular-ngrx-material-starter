@@ -1,13 +1,11 @@
 import { Routes } from '@angular/router';
 
-import { AuthGuardService } from '../../core/core.module';
-
+import { authGuard } from '../../core/auth/auth.guard';
 import { AuthenticatedComponent } from './authenticated/authenticated.component';
 import { CrudComponent } from './crud/components/crud.component';
 import { ExamplesComponent } from './examples/examples.component';
 import { FormComponent } from './form/components/form.component';
 import { NotificationsComponent } from './notifications/components/notifications.component';
-import { StockMarketContainerComponent } from './stock-market/components/stock-market-container.component';
 import { ParentComponent } from './theming/parent/parent.component';
 import { TodosContainerComponent } from './todos/components/todos-container.component';
 
@@ -24,17 +22,12 @@ export const routes: Routes = [
       {
         path: 'todos',
         component: TodosContainerComponent,
-        data: { title: 'anms.examples.menu.todos' }
-      },
-      {
-        path: 'stock-market',
-        component: StockMarketContainerComponent,
-        data: { title: 'anms.examples.menu.stocks' }
+        title: 'anms.examples.menu.todos'
       },
       {
         path: 'theming',
         component: ParentComponent,
-        data: { title: 'anms.examples.menu.theming' }
+        title: 'anms.examples.menu.theming'
       },
       {
         path: 'crud',
@@ -44,17 +37,17 @@ export const routes: Routes = [
       {
         path: 'crud/:id',
         component: CrudComponent,
-        data: { title: 'anms.examples.menu.crud' }
+        title: 'anms.examples.menu.crud'
       },
       {
         path: 'form',
         component: FormComponent,
-        data: { title: 'anms.examples.menu.form' }
+        title: 'anms.examples.menu.form'
       },
       {
         path: 'notifications',
         component: NotificationsComponent,
-        data: { title: 'anms.examples.menu.notifications' }
+        title: 'anms.examples.menu.notifications'
       },
       {
         path: 'tables',
@@ -62,13 +55,13 @@ export const routes: Routes = [
           import('./tables/components/tables.component').then(
             (m) => m.TablesComponent
           ),
-        data: { title: 'anms.examples.menu.tables' }
+        title: 'anms.examples.menu.tables'
       },
       {
         path: 'authenticated',
         component: AuthenticatedComponent,
-        canActivate: [AuthGuardService],
-        data: { title: 'anms.examples.menu.auth' }
+        canActivate: [authGuard],
+        title: 'anms.examples.menu.auth'
       }
     ]
   }

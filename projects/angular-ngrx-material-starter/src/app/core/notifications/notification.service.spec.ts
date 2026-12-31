@@ -27,31 +27,31 @@ describe('NotificationsService', () => {
   });
 
   it('default method should be executable', () => {
-    jest.spyOn(service, 'default');
+    vi.spyOn(service, 'default');
     service.default('default message');
     expect(service.default).toHaveBeenCalled();
   });
 
   it('info method should be executable', () => {
-    jest.spyOn(service, 'info');
+    vi.spyOn(service, 'info');
     service.info('info message');
     expect(service.info).toHaveBeenCalled();
   });
 
   it('success method should be executable', () => {
-    jest.spyOn(service, 'success');
+    vi.spyOn(service, 'success');
     service.success('success message');
     expect(service.success).toHaveBeenCalled();
   });
 
   it('warning method should be executable', () => {
-    jest.spyOn(service, 'warn');
+    vi.spyOn(service, 'warn');
     service.warn('warning message');
     expect(service.warn).toHaveBeenCalled();
   });
 
   it('error method should be executable', () => {
-    jest.spyOn(service, 'error');
+    vi.spyOn(service, 'error');
     service.error('error message');
     expect(service.error).toHaveBeenCalled();
   });

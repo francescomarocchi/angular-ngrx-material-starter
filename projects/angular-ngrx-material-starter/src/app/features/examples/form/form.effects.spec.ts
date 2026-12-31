@@ -1,42 +1,33 @@
-import { Actions, getEffectsMetadata } from '@ngrx/effects';
-import { ReplaySubject } from 'rxjs';
-import { TestScheduler } from 'rxjs/testing';
-import { TestBed } from '@angular/core/testing';
 import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { getEffectsMetadata } from '@ngrx/effects';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { Action } from '@ngrx/store';
+import { ReplaySubject } from 'rxjs';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { FORM_KEY, FormEffects } from './form.effects';
 import { Form } from './form.model';
 import { actionFormUpdate } from './form.actions';
 
-const scheduler = new TestScheduler((actual, expected) =>
-  expect(actual).toEqual(expected)
-);
-
 describe('FormEffects', () => {
-  let localStorageService: jest.Mocked<LocalStorageService>;
-  let actions$: ReplaySubject<Actions>;
+  let localStorageService: vi.Mocked<LocalStorageService>;
+  let actions$: ReplaySubject<Action>;
   let effect: FormEffects;
 
   beforeEach(() => {
-    actions$ = new ReplaySubject<Actions>(1);
+    actions$ = new ReplaySubject<Action>(1);
     localStorageService = {
-      setItem: jest.fn()
-    } as unknown as jest.Mocked<LocalStorageService>;
+      setItem: vi.fn()
+    } as unknown as vi.Mocked<LocalStorageService>;
 
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
         FormEffects,
-        {
-          provide: LocalStorageService,
-          useValue: localStorageService
-        },
-        {
-          provide: Actions,
-          useValue: actions$
-        }
+        { provide: LocalStorageService, useValue: localStorageService },
+        provideMockActions(() => actions$)
       ]
     });
 
@@ -50,27 +41,23 @@ describe('FormEffects', () => {
       expect(metadata.persistForm?.dispatch).toEqual(false);
     });
 
-    it('should call setItem on LocalStorageService for UPDATE action', () => {
-      scheduler.run((helpers) => {
-        const { cold } = helpers;
-        const form: Form = {
-          autosave: false,
-          username: 'test',
-          password: 'test',
-          email: 'test@test.test',
-          description: 'It is a test.',
-          requestGift: true,
-          birthday: new Date(),
-          rating: 10
-        };
-        const action = actionFormUpdate({ form });
-        const source = cold('a', { a: action });
+    it('should persist the form on update', () => {
+      const form: Form = {
+        autosave: false,
+        username: 'test',
+        password: 'test',
+        email: 'test@test.test',
+        description: 'It is a test.',
+        requestGift: true,
+        birthday: new Date(),
+        rating: 10
+      };
 
-        effect.persistForm.subscribe(() => {
-          expect(localStorageService.setItem).toHaveBeenCalledWith(FORM_KEY, {
-            form
-          });
-        });
+      effect.persistForm.subscribe();
+      actions$.next(actionFormUpdate({ form }));
+
+      expect(localStorageService.setItem).toHaveBeenCalledWith(FORM_KEY, {
+        form
       });
     });
   });

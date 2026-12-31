@@ -19,7 +19,7 @@ describe('LocalStorageService', () => {
   });
 
   it('testLocalStorage should be executable', () => {
-    jest.spyOn(service, 'testLocalStorage');
+    vi.spyOn(service, 'testLocalStorage');
     service.testLocalStorage();
     expect(service.testLocalStorage).toHaveBeenCalled();
   });

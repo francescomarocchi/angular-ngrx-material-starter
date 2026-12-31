@@ -4,11 +4,13 @@ const APP_PREFIX = 'ANMS-';
 
 @Service()
 export class LocalStorageService {
-  constructor() {}
+  static loadInitialState(): Record<string, unknown> {
+    return Object.keys(localStorage).reduce(
+      (state: Record<string, unknown>, storageKey) => {
+        if (!storageKey.includes(APP_PREFIX)) {
+          return state;
+        }
 
-  static loadInitialState() {
-    return Object.keys(localStorage).reduce((state: any, storageKey) => {
-      if (storageKey.includes(APP_PREFIX)) {
         const stateKeys = storageKey
           .replace(APP_PREFIX, '')
           .toLowerCase()
@@ -23,42 +25,44 @@ export class LocalStorageService {
               )
               .join('')
           );
-        let currentStateRef = state;
+
+        let currentStateRef: Record<string, unknown> = state;
         stateKeys.forEach((key, index) => {
           if (index === stateKeys.length - 1) {
             currentStateRef[key] = JSON.parse(
-              localStorage.getItem(storageKey) || '{}'
+              localStorage.getItem(storageKey) ?? '{}'
             );
             return;
           }
-          currentStateRef[key] = currentStateRef[key] || {};
-          currentStateRef = currentStateRef[key];
+          currentStateRef[key] = currentStateRef[key] ?? {};
+          currentStateRef = currentStateRef[key] as Record<string, unknown>;
         });
-      }
-      return state;
-    }, {});
+        return state;
+      },
+      {}
+    );
   }
 
-  setItem(key: string, value: any) {
+  setItem(key: string, value: unknown): void {
     localStorage.setItem(`${APP_PREFIX}${key}`, JSON.stringify(value));
   }
 
-  getItem(key: string) {
-    return JSON.parse(localStorage.getItem(`${APP_PREFIX}${key}`) || '{}');
+  getItem<T = unknown>(key: string): T {
+    return JSON.parse(localStorage.getItem(`${APP_PREFIX}${key}`) ?? '{}') as T;
   }
 
-  removeItem(key: string) {
+  removeItem(key: string): void {
     localStorage.removeItem(`${APP_PREFIX}${key}`);
   }
 
   /** Tests that localStorage exists, can be written to, and read from. */
-  testLocalStorage() {
+  testLocalStorage(): void {
     const testValue = 'testValue';
     const testKey = 'testKey';
     const errorMessage = 'localStorage did not return expected value';
 
     this.setItem(testKey, testValue);
-    const retrievedValue = this.getItem(testKey);
+    const retrievedValue = this.getItem<string>(testKey);
     this.removeItem(testKey);
 
     if (retrievedValue !== testValue) {

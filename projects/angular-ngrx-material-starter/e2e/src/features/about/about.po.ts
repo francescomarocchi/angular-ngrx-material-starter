@@ -12,11 +12,10 @@ export class AboutPage {
   }
 
   async getGettingStarted() {
-    return await this.page.$('.get-started');
+    return this.page.locator('.get-started');
   }
 
   async getActionButton(idx: number) {
-    const buttons = await this.page.$$('.actions a');
-    return buttons[idx];
+    return this.page.locator('.actions a').nth(idx);
   }
 }

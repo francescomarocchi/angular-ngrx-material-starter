@@ -2,113 +2,136 @@
 <div class="container">
   <div class="row">
     <div class="offset-md-2 col-md-8 entry">
-      <anms-big-input rtl
-                      [placeholder]="'anms.examples.todos.input' | translate"
-                      [value]="newTodo"
-                      (keyup)="onNewTodoChange($event)"
-                      (keyup.enter)="!isAddTodoDisabled && onAddTodo()"
-                      (keyup.escape)="onNewTodoClear()">
-        <anms-big-input-action color="accent"
-                               faIcon="plus"
-                               fontIcon="plus"
-                               fontSet="fas"
-                               matTooltipPosition="before"
-                               [disabled]="isAddTodoDisabled"
-                               [matTooltip]="'anms.examples.todos.tooltip.add' | translate"
-                               (action)="onAddTodo()" />
-        <anms-big-input-action color="warn"
-                               faIcon="trash"
-                               fontIcon="trash"
-                               fontSet="fas"
-                               matTooltipPosition="after"
-                               [disabled]="(removeDoneDisabled$ | async) || false"
-                               [matTooltip]="'anms.examples.todos.tooltip.remove' | translate"
-                               (action)="onRemoveDoneTodos()" />
+      <anms-big-input
+        [placeholder]="'anms.examples.todos.input' | translate"
+        [value]="newTodo"
+        (input)="onNewTodoChange($event)"
+        (keyup.enter)="!isAddTodoDisabled && onAddTodo()"
+        (keyup.escape)="onNewTodoClear()"
+      >
+        <anms-big-input-action
+          color="accent"
+          faIcon="plus"
+          fontIcon="plus"
+          fontSet="fas"
+          matTooltipPosition="before"
+          [disabled]="isAddTodoDisabled"
+          [matTooltip]="'anms.examples.todos.tooltip.add' | translate"
+          (action)="onAddTodo()"
+        />
+        <anms-big-input-action
+          color="warn"
+          faIcon="trash"
+          fontIcon="trash"
+          fontSet="fas"
+          matTooltipPosition="after"
+          [disabled]="(removeDoneDisabled$ | async) || false"
+          [matTooltip]="'anms.examples.todos.tooltip.remove' | translate"
+          (action)="onRemoveDoneTodos()"
+        />
       </anms-big-input>
     </div>
   </div>
   <div class="row">
     @if (todos$ | async; as todos) {
       <div class="col-md-6">
-        <h2 class="todos-title"
-            rtl>
+        <h2 class="todos-title">
           <span>{{ 'anms.examples.todos.list' | translate }}</span>
-          <button class="todos-filter"
-                  mat-icon-button
-                  [matMenuTriggerFor]="todosFilter">
+          <button
+            class="todos-filter"
+            mat-icon-button
+            [matMenuTriggerFor]="todosFilter"
+          >
             <fa-icon icon="filter" />
           </button>
-          <mat-menu class="todos-filter-menu-overlay"
-                    #todosFilter="matMenu"
-                    xPosition="before">
-            <button mat-menu-item
-                    (click)="onFilterTodos('ALL')"
-                    [class.active]="(filter$ | async) === 'ALL'"
-                    rtl>
+          <mat-menu
+            class="todos-filter-menu-overlay"
+            #todosFilter="matMenu"
+            xPosition="before"
+          >
+            <button
+              mat-menu-item
+              (click)="onFilterTodos('ALL')"
+              [class.active]="(filter$ | async) === 'ALL'"
+            >
               <mat-icon>
                 <fa-icon icon="tasks" />
               </mat-icon>
               <span>{{ 'anms.examples.todos.filter.all' | translate }}</span>
             </button>
-            <button mat-menu-item
-                    (click)="onFilterTodos('DONE')"
-                    [class.active]="(filter$ | async) === 'DONE'">
+            <button
+              mat-menu-item
+              (click)="onFilterTodos('DONE')"
+              [class.active]="(filter$ | async) === 'DONE'"
+            >
               <mat-icon>
                 <fa-icon icon="check" />
               </mat-icon>
               <span>{{ 'anms.examples.todos.filter.done' | translate }}</span>
             </button>
-            <button mat-menu-item
-                    (click)="onFilterTodos('ACTIVE')"
-                    [class.active]="(filter$ | async) === 'ACTIVE'">
+            <button
+              mat-menu-item
+              (click)="onFilterTodos('ACTIVE')"
+              [class.active]="(filter$ | async) === 'ACTIVE'"
+            >
               <mat-icon>
                 <fa-icon icon="square" />
               </mat-icon>
               <span>{{ 'anms.examples.todos.filter.active' | translate }}</span>
             </button>
           </mat-menu>
-          <mat-chip [disabled]=true
-                    [ngPlural]="todos.length">
+          <mat-chip
+            [disabled]="true"
+            [ngPlural]="todos.length"
+          >
             {{ 'anms.examples.todos.filter.description' | translate }}
-            <ng-template ngPluralCase="other">{{ todos.length }} {{
-                'anms.examples.todos.filter.items' |
-                  translate
-              }}
+            <ng-template ngPluralCase="other"
+              >{{ todos.length }}
+              {{ 'anms.examples.todos.filter.items' | translate }}
             </ng-template>
-            <ng-template ngPluralCase="=1">{{ 'anms.examples.todos.filter.one' | translate }} {{
-                'anms.examples.todos.filter.item' | translate
-              }}
+            <ng-template ngPluralCase="=1"
+              >{{ 'anms.examples.todos.filter.one' | translate }}
+              {{ 'anms.examples.todos.filter.item' | translate }}
             </ng-template>
-            <ng-template ngPluralCase="=0">{{ 'anms.examples.todos.filter.none' | translate }} {{
-                'anms.examples.todos.filter.items' | translate
-              }}
+            <ng-template ngPluralCase="=0"
+              >{{ 'anms.examples.todos.filter.none' | translate }}
+              {{ 'anms.examples.todos.filter.items' | translate }}
             </ng-template>
           </mat-chip>
         </h2>
         @for (todo of todos; track todo; let i = $index) {
-          <mat-card class="todo"
-                    [animate.enter]="stagger" [ngStyle]="{ '--index': i }">
-            <mat-checkbox class="todo-done"
-                          [checked]="todo.done"
-                          (change)="onToggleTodo(todo)" />
-            <span class="todo-label"
-                  [ngClass]="{ 'todo-label-done': todo.done }"
-                  (click)="onToggleTodo(todo)">
+          <mat-card
+            class="todo"
+            [animate.enter]="stagger"
+            [ngStyle]="{ '--index': i }"
+          >
+            <mat-checkbox
+              class="todo-done"
+              [checked]="todo.done"
+              (change)="onToggleTodo(todo)"
+            />
+            <span
+              class="todo-label"
+              [ngClass]="{ 'todo-label-done': todo.done }"
+              (click)="onToggleTodo(todo)"
+            >
               &nbsp;{{ todo.name }}&nbsp;
             </span>
           </mat-card>
         }
-        <br>
-        <br>
+        <br />
+        <br />
       </div>
     }
-    <div class="offset-md-1 col-md-5"
-         rtl
-         [animate.enter]="stagger" style="--index: 1;">
+    <div
+      class="offset-md-1 col-md-5"
+      [animate.enter]="stagger"
+      style="--index: 1"
+    >
       <h2>{{ 'anms.examples.todos.example' | translate }}</h2>
       <p>
         {{ 'anms.examples.todos.text1' | translate }}
-        <code rtl>{{ 'anms.examples.todos.text2' | translate }}</code>
+        <code>{{ 'anms.examples.todos.text2' | translate }}</code>
         {{ 'anms.examples.todos.text3' | translate }}
       </p>
       <p>
@@ -116,7 +139,7 @@
         {{ 'anms.examples.todos.text5' | translate }}
       </p>
       <p>{{ 'anms.examples.todos.text6' | translate }}</p>
-      <br>
+      <br />
     </div>
   </div>
 </div>

@@ -3,7 +3,7 @@ import { select, Store } from '@ngrx/store';
 import { Actions, ofType, createEffect } from '@ngrx/effects';
 import { tap, withLatestFrom } from 'rxjs/operators';
 
-import { LocalStorageService } from '../../../core/core.module';
+import { LocalStorageService } from '../../../core/local-storage/local-storage.service';
 
 import { State } from '../examples.state';
 import * as todoAction from './todos.actions';
@@ -27,9 +27,7 @@ export class TodosEffects {
           todoAction.actionTodosToggle
         ),
         withLatestFrom(this.store.pipe(select(selectTodosState))),
-        tap(([action, todos]) =>
-          this.localStorageService.setItem(TODOS_KEY, todos)
-        )
+        tap(([, todos]) => this.localStorageService.setItem(TODOS_KEY, todos))
       ),
     { dispatch: false }
   );

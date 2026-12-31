@@ -1,42 +1,30 @@
 {
   "name": "angular-ngrx-material-starter",
-  "version": "18.4.0",
+  "version": "22.0.0",
   "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "start:prod": "npm run build:prod && npm run server",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
-    "lint": "eslint --color -c .eslintrc --ext .ts .",
-    "test": "ng test",
-    "watch": "ng test --configuration=test --browsers ChromeHeadless --watch --reporters dots",
-    "e2e": "ng e2e",
-    "e2e:ci": "ng e2e",
-    "ci": "npm run format:test && npm run lint && ng test --configuration=test --browsers ChromeTravisCi --code-coverage && npm run build:prod -- --deploy-url /angular-ngrx-material-starter/ --base-href /angular-ngrx-material-starter/",
-    "format:write": "prettier projects/**/*.{ts,json,md,scss} --write",
-    "format:test": "prettier projects/**/*.{ts,json,md,scss} --list-different",
-    "release": "standard-version && git push --follow-tags origin master",
-    "analyze": "npm run build:prod -- --stats-json && webpack-bundle-analyzer ./dist/angular-ngrx-material-starter/stats.json",
+    "lint": "eslint .",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:install": "playwright install --with-deps chromium",
+    "ci": "npm run format:test && npm run lint && npm run test && npm run build:prod && npm run e2e -- --project=chromium",
+    "format:write": "prettier . --write",
+    "format:test": "prettier . --check",
     "server": "node ./projects/server/server.cjs",
-    "contributors:add": "all-contributors add",
-    "contributors:generate": "all-contributors generate && node .all-contributors-html.cjs",
-    "contributors:check": "all-contributors check",
     "prepare": "husky"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pretty-quick --staged",
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
-  },
-  "private": true,
-  "type": "module",
   "dependencies": {
     "@angular/animations": "^22.2.1",
     "@angular/cdk": "^22.2.1",
@@ -48,7 +36,6 @@
     "@angular/platform-browser": "^22.2.1",
     "@angular/router": "^22.2.1",
     "@fortawesome/angular-fontawesome": "^5.1.0",
-    "@fortawesome/fontawesome-free": "^7.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
@@ -65,7 +52,6 @@
     "uuid": "^14.0.2"
   },
   "devDependencies": {
-    "@analogjs/platform": "^2.8.0",
     "@analogjs/vite-plugin-angular": "^2.8.0",
     "@analogjs/vitest-angular": "^2.8.0",
     "@angular-eslint/eslint-plugin": "~22.5.0",
@@ -75,36 +61,24 @@
     "@angular/language-service": "^22.2.1",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "@happy-dom/jest-environment": "^20.14.5",
-    "@nx/devkit": "^22.7.5",
     "@oxc-project/runtime": "^0.153.0",
     "@playwright/test": "^1.63.0",
-    "@types/jest": "^30.0.0",
     "@types/node": "^25.9.3",
     "@typescript-eslint/eslint-plugin": "^8.71.1",
     "@typescript-eslint/parser": "^8.71.1",
     "@vitest/coverage-v8": "^5.0.3",
     "@vitest/ui": "^5.0.3",
-    "all-contributors-cli": "^6.26.1",
-    "assert": "^2.1.0",
     "compression": "^1.8.2",
     "eslint": "^10.12.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
     "express": "^5.2.1",
-    "happy-dom": "^20.14.5",
     "husky": "^9.1.7",
     "jsdom": "^29.1.1",
-    "npm-run-all": "^4.1.5",
-    "playwright-ng-schematics": "^21.1.0",
     "postcss": "^8.5.29",
     "prettier": "^3.9.9",
     "pretty-quick": "^4.2.2",
-    "raw-loader": "^4.0.2",
-    "ts-node": "~10.9.2",
     "typescript": "~6.0.3",
     "vite": "^8.3.3",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.0.3"
   },
   "volta": {
@@ -112,9 +86,6 @@
   },
   "overrides": {
     "glob": "^10.0.0",
-    "eslint-plugin-import": {
-      "eslint": "^10.0.0"
-    },
     "@analogjs/vite-plugin-angular": {
       "@angular/build": "$@angular/build"
     }
