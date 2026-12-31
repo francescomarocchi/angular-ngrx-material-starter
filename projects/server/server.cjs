@@ -4,10 +4,7 @@ const compression = require('compression');
 
 const CONTEXT = `/${process.env.CONTEXT || 'angular-ngrx-material-starter'}`;
 const PORT = process.env.PORT || 4000;
-const BROWSER_DIR = path.resolve(
-  __dirname,
-  '../../dist/angular-ngrx-material-starter/browser'
-);
+const BROWSER_DIR = path.resolve(__dirname, '../../dist/frontend/browser');
 const INDEX = path.join(BROWSER_DIR, 'index.html');
 
 const app = express();

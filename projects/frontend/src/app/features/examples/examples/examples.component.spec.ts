@@ -1,0 +1,48 @@
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import {
+  provideHttpClient,
+  withInterceptorsFromDi
+} from '@angular/common/http';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter, RouterModule } from '@angular/router';
+import { provideMockStore } from '@ngrx/store/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { ViewTransitionScopeDirective } from '@anms/shell';
+import { ExamplesComponent } from './examples.component';
+
+describe('ExamplesComponent', () => {
+  let component: ExamplesComponent;
+  let fixture: ComponentFixture<ExamplesComponent>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [RouterModule, ViewTransitionScopeDirective, ExamplesComponent],
+      providers: [
+        provideMockStore({
+          initialState: {
+            auth: {
+              isAuthenticated: false
+            }
+          }
+        }),
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideZonelessChangeDetection(),
+        provideTranslateService()
+      ]
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ExamplesComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should be created', () => {
+    expect(component).toBeTruthy();
+  });
+});

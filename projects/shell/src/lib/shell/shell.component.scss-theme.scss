@@ -1,0 +1,75 @@
+@use '@angular/material' as mat;
+@use '../../styles/styles-variables' as vars;
+
+@function get-density-value($density, $default, $increment) {
+  @return calc($default + ($density * $increment));
+}
+
+@mixin anms-shell-component-theme($theme) {
+  $density: mat.get-theme-density($theme);
+
+  mat-sidenav-container {
+    mat-toolbar {
+      color: mat.get-theme-color($theme, on-primary-container);
+      background-color: mat.get-theme-color($theme, primary-container);
+
+      button {
+        &.active {
+          color: mat.get-theme-color($theme, on-primary);
+          background-color: mat.get-theme-color($theme, primary);
+        }
+      }
+
+      .link {
+        color: mat.get-theme-color($theme, on-primary-container);
+      }
+    }
+
+    mat-sidenav {
+      .mat-mdc-list-item {
+        &.active {
+          color: mat.get-theme-color($theme, on-primary-container);
+          background-color: mat.get-theme-color($theme, primary-container);
+
+          &:hover {
+            color: mat.get-theme-color($theme, on-primary);
+            background-color: mat.get-theme-color($theme, primary) !important;
+          }
+        }
+      }
+    }
+
+    .footer {
+      color: mat.get-theme-color($theme, on-primary-container);
+      background-color: mat.get-theme-color($theme, primary-container);
+
+      .links,
+      .signature {
+        a {
+          color: mat.get-theme-color($theme, on-primary-container);
+          &:hover {
+            color: mat.get-theme-color($theme, primary);
+          }
+        }
+      }
+    }
+  }
+
+  mat-sidenav-content {
+    .wrapper {
+      .content {
+        margin-top: calc(
+          64px + #{get-density-value($density, 0px, 4px)}
+        ) !important;
+      }
+    }
+
+    @media (max-width: vars.$toolbar-breakpoint) {
+      .content {
+        margin-top: calc(
+          56px + #{get-density-value($density, 0px, 4px)}
+        ) !important;
+      }
+    }
+  }
+}

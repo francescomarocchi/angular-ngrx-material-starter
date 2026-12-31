@@ -1,0 +1,83 @@
+// Shell global styles: Material themes, layout, reset and shell component themes.
+// Applications import this file from their own styles.scss and layer their
+// business-specific component themes on top.
+@use '@angular/material' as mat;
+
+@use 'styles-variables';
+
+@use 'styles-layout' as *;
+@use 'styles-reset' as *;
+@use 'styles-reset-theme' as *;
+@use 'styles-animations' as *;
+
+@use 'themes/default-theme' as *;
+@use 'themes/light-theme' as *;
+@use 'themes/black-theme' as *;
+@use 'themes/nature-theme' as *;
+
+@use '../lib/shell/shell.component.scss-theme' as *;
+@use '../lib/shared/big-input/big-input/big-input.component.scss-theme' as *;
+@use '../lib/core/notifications/notification-theme' as *;
+
+@include mat.elevation-classes();
+
+@mixin shell-components-theme($theme) {
+  @include anms-styles-reset-theme($theme);
+  @include anms-shell-component-theme($theme);
+  @include anms-big-input-component-theme($theme);
+  @include anms-notifications-component-theme($theme);
+}
+
+.default-theme {
+  @include shell-components-theme($anms-theme);
+}
+
+.light-theme {
+  @include shell-components-theme($anms-light-theme);
+}
+
+.black-theme {
+  @include shell-components-theme($anms-black-theme);
+
+  // Dark theme: use dark surfaces for large app areas and keep the blue accent
+  // for interactive elements.
+  mat-sidenav-container {
+    mat-toolbar {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container-high);
+
+      button.active {
+        color: var(--mat-sys-on-primary);
+        background-color: var(--mat-sys-primary);
+      }
+
+      .link {
+        color: var(--mat-sys-primary);
+      }
+    }
+
+    .footer {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container-high);
+
+      .links,
+      .signature {
+        a {
+          color: var(--mat-sys-primary);
+
+          &:hover {
+            color: var(--mat-sys-on-primary-container);
+          }
+        }
+      }
+    }
+  }
+}
+
+.nature-theme {
+  @include shell-components-theme($anms-nature-theme);
+}
+
+mat-card {
+  padding: 1rem;
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "AnmsFeatureSchema",
+  "title": "Frontend feature generator",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Feature name, for example reports or billing.",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What name would you like to use for the feature?"
+    },
+    "project": {
+      "type": "string",
+      "description": "Application project that receives the feature.",
+      "default": "frontend"
+    }
+  },
+  "required": ["name"]
+}

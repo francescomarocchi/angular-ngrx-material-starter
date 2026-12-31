@@ -69,5 +69,16 @@ export default [
       '@typescript-eslint/no-require-imports': 'off'
     }
   },
+  {
+    files: ['projects/shell/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: ['**/frontend/**']
+        }
+      ]
+    }
+  },
   prettier
 ];

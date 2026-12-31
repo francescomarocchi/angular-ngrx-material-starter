@@ -13,6 +13,9 @@
     "strictNullChecks": true,
     "noImplicitAny": true,
     "strictPropertyInitialization": true,
+    "paths": {
+      "@anms/shell": ["./projects/shell/src/public-api.ts"]
+    },
     "strictFunctionTypes": true,
     "strictBindCallApply": true,
     "forceConsistentCasingInFileNames": true,
@@ -25,5 +28,19 @@
   "angularCompilerOptions": {
     "strictTemplates": true,
     "strictInjectionParameters": true
-  }
+  },
+  "references": [
+    {
+      "path": "./projects/shell/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shell/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/frontend/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/frontend/tsconfig.spec.json"
+    }
+  ]
 }

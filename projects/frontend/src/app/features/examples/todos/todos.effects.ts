@@ -1,0 +1,34 @@
+import { inject, Service } from '@angular/core';
+import { select, Store } from '@ngrx/store';
+import { Actions, ofType, createEffect } from '@ngrx/effects';
+import { tap, withLatestFrom } from 'rxjs/operators';
+
+import { LocalStorageService } from '@anms/shell';
+
+import { State } from '../examples.state';
+import * as todoAction from './todos.actions';
+import { selectTodosState } from './todos.selectors';
+
+export const TODOS_KEY = 'EXAMPLES.TODOS';
+
+@Service({ autoProvided: false })
+export class TodosEffects {
+  private actions$ = inject(Actions);
+  private store = inject<Store<State>>(Store);
+  private localStorageService = inject(LocalStorageService);
+
+  persistTodos = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(
+          todoAction.actionTodosAdd,
+          todoAction.actionTodosFilter,
+          todoAction.actionTodosRemoveDone,
+          todoAction.actionTodosToggle
+        ),
+        withLatestFrom(this.store.pipe(select(selectTodosState))),
+        tap(([, todos]) => this.localStorageService.setItem(TODOS_KEY, todos))
+      ),
+    { dispatch: false }
+  );
+}

@@ -3,7 +3,36 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "angular-ngrx-material-starter": {
+    "shell": {
+      "projectType": "library",
+      "root": "projects/shell",
+      "sourceRoot": "projects/shell/src",
+      "prefix": "anms",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/shell/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shell/tsconfig.spec.json",
+            "runner": "vitest"
+          }
+        }
+      }
+    },
+    "frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -11,35 +40,44 @@
           "style": "scss"
         }
       },
-      "root": "projects/angular-ngrx-material-starter",
-      "sourceRoot": "projects/angular-ngrx-material-starter/src",
+      "root": "projects/frontend",
+      "sourceRoot": "projects/frontend/src",
       "prefix": "anms",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
           "options": {
             "outputPath": {
-              "base": "dist/angular-ngrx-material-starter"
+              "base": "dist/frontend"
             },
-            "index": "projects/angular-ngrx-material-starter/src/index.html",
-            "tsConfig": "projects/angular-ngrx-material-starter/tsconfig.app.json",
+            "index": "projects/frontend/src/index.html",
+            "tsConfig": "projects/frontend/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
             "assets": [
-              "projects/angular-ngrx-material-starter/src/favicon.ico",
-              "projects/angular-ngrx-material-starter/src/assets"
+              "projects/frontend/src/favicon.ico",
+              "projects/frontend/src/assets",
+              {
+                "glob": "**/*",
+                "input": "projects/shell/src/assets/i18n",
+                "output": "/assets/shell/i18n"
+              }
             ],
             "styles": [
-              "projects/angular-ngrx-material-starter/src/styles-app-loading.scss",
-              "projects/angular-ngrx-material-starter/src/styles.scss"
+              "projects/frontend/src/styles-app-loading.scss",
+              "projects/frontend/src/styles.scss"
             ],
             "scripts": [],
-            "browser": "projects/angular-ngrx-material-starter/src/main.ts"
+            "browser": "projects/frontend/src/main.ts",
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects/shell/src/styles"]
+            }
           },
           "configurations": {
             "production": {
               "fileReplacements": [
                 {
-                  "replace": "projects/angular-ngrx-material-starter/src/environments/environment.ts",
-                  "with": "projects/angular-ngrx-material-starter/src/environments/environment.prod.ts"
+                  "replace": "projects/frontend/src/environments/environment.ts",
+                  "with": "projects/frontend/src/environments/environment.prod.ts"
                 }
               ],
               "optimization": true,
@@ -65,19 +103,20 @@
               "extractLicenses": false,
               "sourceMap": true
             }
-          }
+          },
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "buildTarget": "angular-ngrx-material-starter:build"
+            "buildTarget": "frontend:build"
           },
           "configurations": {
             "production": {
-              "buildTarget": "angular-ngrx-material-starter:build:production"
+              "buildTarget": "frontend:build:production"
             },
             "development": {
-              "buildTarget": "angular-ngrx-material-starter:build:development"
+              "buildTarget": "frontend:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -88,8 +127,8 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "buildTarget": "angular-ngrx-material-starter:build:development",
-            "tsConfig": "projects/angular-ngrx-material-starter/tsconfig.spec.json",
+            "buildTarget": "frontend:build:development",
+            "tsConfig": "projects/frontend/tsconfig.spec.json",
             "runner": "vitest"
           }
         }

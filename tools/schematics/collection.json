@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+    "feature": {
+      "description": "Generate a lazy-loaded frontend feature with NgRx state and register its route in the frontend application.",
+      "factory": "./feature/index#feature",
+      "schema": "./feature/schema.json"
+    }
+  }
+}

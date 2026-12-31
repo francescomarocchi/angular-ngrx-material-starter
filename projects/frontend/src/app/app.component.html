@@ -1,0 +1,34 @@
+<anms-shell>
+  <ng-container ngProjectAs="[shellToolbarActions]">
+    @if ((isAuthenticated$ | async) === false) {
+      <button
+        mat-button
+        mat-stroked-button
+        color="accent"
+        (click)="onLoginClick()"
+      >
+        {{ 'anms.menu.login' | translate }}
+      </button>
+    }
+
+    @if (isAuthenticated$ | async) {
+      <button
+        class="link"
+        [attr.aria-label]="'anms.menu.account' | translate"
+        mat-icon-button
+        [matMenuTriggerFor]="toolbarUserMenu"
+      >
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #toolbarUserMenu="matMenu">
+        <button
+          (click)="onLogoutClick()"
+          mat-menu-item
+        >
+          <mat-icon>logout</mat-icon>
+          <span>{{ 'anms.menu.logout' | translate }}</span>
+        </button>
+      </mat-menu>
+    }
+  </ng-container>
+</anms-shell>

@@ -5,7 +5,7 @@ const baseURL =
   process.env['PLAYWRIGHT_TEST_BASE_URL'] ?? `http://localhost:${port}`;
 
 export default defineConfig({
-  testDir: './projects/angular-ngrx-material-starter/e2e/src',
+  testDir: './projects/frontend/e2e/src',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 2 : 0,

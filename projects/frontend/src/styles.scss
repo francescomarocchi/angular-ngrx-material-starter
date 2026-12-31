@@ -1,0 +1,67 @@
+// Application global styles: import the shell foundation and layer the
+// business feature themes on top of the shared Material theme tokens.
+@use '../../shell/src/styles/shell';
+
+@use '../../shell/src/styles/themes/default-theme' as default-theme;
+@use '../../shell/src/styles/themes/light-theme' as light-theme;
+@use '../../shell/src/styles/themes/black-theme' as black-theme;
+@use '../../shell/src/styles/themes/nature-theme' as nature-theme;
+
+@use './app/features/about/about/about.component.scss-theme' as about-theme;
+@use './app/features/examples/examples/examples.component.scss-theme' as
+  examples-theme;
+@use './app/features/examples/todos/components/todos-container.component.scss-theme'
+  as todos-theme;
+@use './app/features/examples/theming/parent/parent.component.scss-theme' as
+  parent-theme;
+@use './app/features/examples/theming/child/child.component.scss-theme' as
+  child-theme;
+
+@mixin feature-theme($theme) {
+  @include about-theme.anms-about-component-theme($theme);
+  @include examples-theme.anms-examples-component-theme($theme);
+  @include todos-theme.anms-todos-container-component-theme($theme);
+  @include parent-theme.anms-parent-component-theme($theme);
+  @include child-theme.anms-child-component-theme($theme);
+}
+
+.default-theme {
+  @include feature-theme(default-theme.$anms-theme);
+}
+
+.light-theme {
+  @include feature-theme(light-theme.$anms-light-theme);
+}
+
+.black-theme {
+  @include feature-theme(black-theme.$anms-black-theme);
+
+  anms-about {
+    .background {
+      color: var(--mat-sys-on-surface);
+      background-color: var(--mat-sys-surface-container);
+
+      .gradient::before {
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          var(--mat-sys-surface) 100%
+        );
+      }
+    }
+
+    .actions a {
+      color: var(--mat-sys-on-primary);
+      background-color: var(--mat-sys-primary);
+
+      &:hover {
+        color: var(--mat-sys-on-primary-container);
+        background-color: var(--mat-sys-primary-container);
+      }
+    }
+  }
+}
+
+.nature-theme {
+  @include feature-theme(nature-theme.$anms-nature-theme);
+}

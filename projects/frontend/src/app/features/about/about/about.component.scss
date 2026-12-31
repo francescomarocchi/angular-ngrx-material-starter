@@ -1,0 +1,147 @@
+@use 'styles-variables' as vars;
+@use 'sass:map';
+
+h1 {
+  text-align: center;
+  font-size: 3em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.5em;
+  text-transform: uppercase;
+}
+
+.background {
+  padding: 80px 0 0 0;
+  position: relative;
+
+  .actions {
+    text-align: center;
+    margin: 50px;
+    z-index: 1;
+
+    span {
+      display: inline-block;
+      font-weight: bold;
+      padding: 20px 10px 30px 10px;
+    }
+
+    a {
+      margin: 0 5px 10px 0;
+
+      &.actions-main {
+        text-transform: uppercase;
+        padding: 3px 24px;
+      }
+    }
+  }
+
+  .get-started {
+    max-width: 700px;
+    margin: 50px auto;
+    letter-spacing: 0.01px;
+    overflow-wrap: break-word;
+    z-index: 1;
+    overflow: hidden;
+
+    code {
+      font-size: 0.9em;
+      display: inline-block;
+      word-wrap: break-word;
+      white-space: normal;
+      margin: 0 0 10px 0;
+    }
+  }
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: url('../../../../assets/angular-logo.svg');
+    background-repeat: no-repeat;
+    background-position: center 10px;
+    background-size: clamp(260px, 52vw, 520px) auto;
+    opacity: 0.24;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 45%,
+      transparent 85%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.7) 45%,
+      transparent 85%
+    );
+    content: '';
+    z-index: 0;
+  }
+
+  .gradient {
+    &::before {
+      position: absolute;
+      top: 51%;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      content: '';
+      z-index: 0;
+    }
+  }
+
+  .container {
+    position: relative;
+  }
+}
+
+.stack {
+  max-width: 700px;
+  margin: 0 auto 60px auto;
+  text-align: center;
+
+  p {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+@media (max-width: map.get(vars.$grid-breakpoints, md)) {
+  .background {
+    .actions {
+      margin: 50px 0;
+    }
+    .get-started {
+      width: auto;
+    }
+  }
+}
+
+@media (max-width: map.get(vars.$grid-breakpoints, sm)) {
+  .background {
+    padding: 40px 0 0 0;
+
+    h1 {
+      line-height: 1em;
+    }
+
+    .actions {
+      margin: 40px 0 0 0;
+
+      span {
+        padding: 10px 0 20px 0;
+      }
+
+      a {
+        width: 100%;
+      }
+    }
+
+    .get-started {
+      width: auto;
+      margin: 40px auto 40px auto;
+    }
+  }
+}
